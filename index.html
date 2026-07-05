@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <title>Reelsnip | Professional Multi-Tools & Blog Hub</title>
+    <meta name="description" content="Access 50+ free online tools including health calculators, finance tools, and SEO utilities alongside professional tech blogs.">
+    <meta name="keywords" content="calculators, health tools, finance calculators, tech blog, online tools">
+    <link rel="canonical" href="https://yourdomain.blogspot.com/">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Reelsnip - Multi-Tools & Blog">
+    <meta property="og:description" content="Your one-stop destination for daily utilities and expert insights.">
+    <meta property="og:image" content="https://via.placeholder.com/1200x630">
+
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Reelsnip",
+      "url": "https://yourdomain.blogspot.com/",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://yourdomain.blogspot.com/search?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="light">
+
+    <!-- Header & Navigation -->
+    <header class="sticky-header">
+        <div class="container nav-wrapper">
+            <div class="logo">
+                <a href="/">Tool<span>Master</span></a>
+            </div>
+            
+            <nav class="main-nav" id="main-nav">
+    <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        
+        <!-- Dropdown Menu Start -->
+        <li class="dropdown">
+            <a href="javascript:void(0)" class="dropbtn">Tools <small>▼</small></a>
+            <ul class="dropdown-content">
+                <li><a href="health.html">🏥 Health Tools</a></li>
+                <li><a href="pdf.html">🚀 PDFTools</a></li>
+                <li><a href="dep.html">🚀 Developer Tools</a></li>
+                <li><a href="Fin.html">💰 Finance Tools</a></li>
+                <li><a href="seo.html">🚀 SEO Tools</a></li>
+                <li><a href="imges.html">🚀 Images Tools</a></li>
+                <li><a href="text.html">✍️ Text Tools</a></li>
+            </ul>
+        </li>
+        <!-- Dropdown Menu End -->
+
+        <li><a href="games.html">Games</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+            
+
+            <div class="header-actions">
+                <div class="search-box">
+                    <input type="text" id="global-search" placeholder="Search tools...">
+                    <span class="search-icon">🔍</span>
+                </div>
+                <button id="theme-toggle" aria-label="Toggle Dark Mode">🌙</button>
+                <div class="mobile-menu-btn" id="menu-btn">☰</div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section" id="home">
+            <div class="container">
+                <h1>Powerful Tools for Every Task</h1>
+                <p>Simplify your life with our free collection of 50+ professional calculators and utilities.</p>
+                <div class="hero-cta">
+                    <a href="#tools" class="btn btn-primary">Explore Tools</a>
+                    <a href="#blog" class="btn btn-outline">Read Blog</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- AdSense Placeholder -->
+        <div class="ads-container container">
+            <div class="ad-box">
+                <!-- AdSense Ad Unit Placeholder -->
+                <p>Advertisement Space</p>
+            </div>
+        </div>
+
+        <!-- Tools Grid Section -->
+        <section class="tools-section" id="tools">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Utility Tool Categories</h2>
+                    <p>Select a category to find the right tool for your needs.</p>
+                </div>
+                
+                <div class="tools-grid">
+                    <!-- Tool Category Card -->
+                     
+                     
+                    <div class="tool-card" onclick="filterTools('health')">
+                        
+                        <div class="tool-icon">🏥</div>
+                        <h3>Health Tools</h3>
+                        <p>BMI, BMR, Calorie and Water intake calculators.</p>
+                         <a href="health.html" class="btn btn-primary" style="margin-top:15px; display:block;">Open Tools</a>
+                    </div>
+                    
+                    <div class="tool-card" onclick="filterTools('finance')">
+                        <div class="tool-icon">💰</div>
+                        <h3>Finance Tools</h3>
+                        <p>Loan, EMI, SIP, and Compound Interest calculators.</p>
+                        <a href="Fin.html" class="btn btn-primary" style="margin-top:15px; display:block;">Open Tools</a>
+                    </div>
+                    <div class="tool-card" onclick="filterTools('seo')">
+                        <div class="tool-icon">🚀</div>
+                        <h3>SEO Tools</h3>
+                        <p>Meta Tag Generator, Keyword Density, and Robots.txt.</p>
+                        <a href="seo.html" class="btn btn-primary" style="margin-top:15px; display:block;">Open Tools</a>
+                    </div>
+                    <div class="tool-card" onclick="filterTools('seo')">
+                        <div class="tool-icon">🚀</div>
+                        <h3>PDF Tools</h3>
+                        <p>Free online PDF tools to merge, split, compress, and convert your PDF files in seconds.</p>
+                        <a href="pdf.html" class="btn btn-primary" style="margin-top:15px; display:block;">Open Tools</a>
+                    </div>
+                    <div class="tool-card" onclick="filterTools('seo')">
+                        <div class="tool-icon">🚀</div>
+                        <h3>GAMES</h3>
+                        <p>Play fun and interactive browser games such as Sudoku, Tic-Tac-Toe, Snake, Memory Match, and more.</p>
+                        <a href="games.html" class="btn btn-primary" style="margin-top:15px; display:block;">Open Tools</a>
+                    </div>
+                    
+                    <div class="tool-card" onclick="filterTools('text')">
+                        <div class="tool-icon">✍️</div>
+                        <h3>Text Tools</h3>
+                        <p>Powerful text tools including Word Counter, Case Converter, Lorem Ipsum Generator, Text Formatter, and more.</p>
+                        <a href="text.html" class="btn btn-primary" style="margin-top:15px; display:block;">Open Tools</a>
+                    </div>
+                    <div class="tool-card" onclick="filterTools('text')">
+                        <div class="tool-icon">✍️</div>
+                        <h3> Developer Tools</h3>
+                        <p>JSON, Base64, HTML, CSS, JavaScript, and coding utilities.</p>
+                        <a href="dep.html" class="btn btn-primary" style="margin-top:15px; display:block;">Open Tools</a>
+                    </div>
+                    <div class="tool-card" onclick="filterTools('text')">
+                        <div class="tool-icon">✍️</div>
+                        <h3> AI Tools</h3>
+                        <p>Free AI Image & Photo Hub.</p>
+                        <a href="ai.html" class="btn btn-primary" style="margin-top:15px; display:block;">Open Tools</a>
+                    </div>
+                    <div class="tool-card" onclick="filterTools('text')">
+                        <div class="tool-icon">✍️</div>
+                        <h3> IMGES Tools</h3>
+                        <p>Free Image & Photo Hub.</p>
+                        <a href="imges.html" class="btn btn-primary" style="margin-top:15px; display:block;">Open Tools</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Blog Section -->
+        <section class="blog-section" id="blog">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Latest Insights</h2>
+                    <p>Fresh articles from our expert writers.</p>
+                </div>
+                <div class="blog-grid" id="blog-feed">
+                    <!-- Blogger will dynamically inject posts here -->
+                    <article class="post-card">
+                        <div class="post-img"><img src="https://via.placeholder.com/400x250" alt="Blog Post 1"></div>
+                        <div class="post-content">
+                            <span class="post-tag">Finance</span>
+                            <h3><a href="#">How to Save Money for Your First Home</a></h3>
+                            <p>Discover the ultimate strategies for saving a down payment faster than ever...</p>
+                            <div class="post-meta">
+                                <span>Jan 20, 2024</span> • <span>5 min read</span>
+                            </div>
+                        </div>
+                    </article>
+                    <!-- More articles... -->
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq-section container">
+            <div class="section-header">
+                <h2>Frequently Asked Questions</h2>
+            </div>
+            <div class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-title">Are these tools free to use?</div>
+                    <div class="accordion-content">Yes, all tools on Reelsnip are 100% free and work offline in your browser.</div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-title">Is my data secure?</div>
+                    <div class="accordion-content">We do not store your input data. All calculations happen locally on your device.</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <div class="logo">Reel<snip>snip</span></div>
+                <p>Professional utility tools and insights to help you grow and manage your daily tasks efficiently.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#tools">Tools</a></li>
+                     <li><a href="#tools">FAQ</a></li>
+                    <li><a href="/p/privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="/p/contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Popular Tools</h4>
+                <ul>
+                    <li><a href="health.html">BMI Calculator</a></li>
+                    <li><a href="Fin.html">Loan EMI Calc</a></li>
+                    <li><a href="Fin.html">GST Calculator</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Newsletter</h4>
+                <p>Stay updated with our latest tools.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Email Address">
+                    <button type="submit" class="btn btn-primary">Join</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Reelsnip Hub. Designed for performance.</p>
+        </div>
+    </footer>
+
+    <button id="back-to-top" title="Go to top">↑</button>
+
+    <script src="script.js"></script>
+</body>
+</html>

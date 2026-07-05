@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free Online SEO Tools Hub. Generate Meta Tags, Robots.txt, XML Sitemaps, and analyze Keyword Density for free.">
+    <title>SEO Tools Hub | 10+ Professional Search Optimization Tools</title>
+    
+    <style>
+        /* --- CSS VARIABLES & THEMES --- */
+        :root {
+            --primary-seo: #4f46e5;
+            --secondary-seo: #818cf8;
+            --bg-body: #f9fafb;
+            --bg-card: #ffffff;
+            --text-main: #111827;
+            --text-muted: #6b7280;
+            --border: #e5e7eb;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        [data-theme="dark"] {
+            --bg-body: #0f172a;
+            --bg-card: #1e293b;
+            --text-main: #f9fafb;
+            --text-muted: #94a3b8;
+            --border: #334155;
+        }
+
+        /* --- BASE STYLES --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--bg-body); color: var(--text-main); line-height: 1.6; transition: var(--transition); }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        
+        /* --- HEADER --- */
+        header { background: var(--bg-card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 1000; padding: 15px 0; box-shadow: var(--shadow); }
+        .nav-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 22px; font-weight: 800; color: var(--primary-seo); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+        .theme-toggle { background: var(--primary-seo); color: white; border: none; padding: 8px 16px; border-radius: 30px; cursor: pointer; font-size: 14px; }
+
+        /* --- HERO --- */
+        .hero { text-align: center; padding: 60px 0 40px; }
+        .hero h1 { font-size: 2.5rem; margin-bottom: 10px; color: var(--primary-seo); }
+        .hero p { color: var(--text-muted); max-width: 600px; margin: 0 auto 30px; }
+
+        /* --- SEARCH --- */
+        .search-container { max-width: 500px; margin: 0 auto 40px; position: relative; }
+        #tool-search { width: 100%; padding: 14px 20px 14px 45px; border-radius: 50px; border: 2px solid var(--border); background: var(--bg-card); color: var(--text-main); outline: none; }
+        .search-icon { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); opacity: 0.5; }
+
+        /* --- GRID --- */
+        .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 25px; padding-bottom: 60px; }
+        .card { background: var(--bg-card); border-radius: var(--radius); padding: 25px; border: 1px solid var(--border); box-shadow: var(--shadow); transition: var(--transition); display: flex; flex-direction: column; }
+        .card:hover { transform: translateY(-5px); border-color: var(--primary-seo); }
+        .card-icon { font-size: 28px; margin-bottom: 15px; background: rgba(79, 70, 229, 0.1); width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; border-radius: 10px; }
+        .card h2 { font-size: 1.2rem; margin-bottom: 10px; }
+        .card-desc { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px; flex-grow: 1; }
+
+        /* --- FORM ELEMENTS --- */
+        .form-group { margin-bottom: 12px; }
+        label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; color: var(--text-muted); text-transform: uppercase; }
+        input, textarea, select { width: 100%; padding: 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-body); color: var(--text-main); font-size: 14px; outline: none; }
+        textarea { resize: vertical; min-height: 80px; }
+        
+        .btn-group { display: flex; gap: 10px; margin-top: 10px; }
+        .btn { flex: 1; padding: 12px; border-radius: 6px; border: none; font-weight: 700; cursor: pointer; transition: 0.2s; font-size: 13px; }
+        .btn-calc { background: var(--primary-seo); color: white; }
+        .btn-copy { background: #10b981; color: white; }
+        .btn:hover { opacity: 0.9; }
+
+        /* --- RESULT PANEL --- */
+        .result-panel { margin-top: 15px; padding: 15px; border-radius: 8px; background: #f3f4f6; border: 1px solid var(--border); display: none; position: relative; }
+        [data-theme="dark"] .result-panel { background: #1e293b; }
+        .result-content { font-family: monospace; font-size: 12px; white-space: pre-wrap; word-break: break-all; color: var(--text-main); }
+        .copy-toast { position: absolute; top: -30px; right: 0; background: #10b981; color: white; padding: 4px 8px; border-radius: 4px; font-size: 11px; display: none; }
+
+        footer { padding: 40px 0; text-align: center; border-top: 1px solid var(--border); margin-top: 40px; color: var(--text-muted); font-size: 14px; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .tools-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-content">
+            <a href="#" class="logo">🚀 SEOMaster</a>
+            <button class="theme-toggle" onclick="toggleTheme()">🌙 Mode</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Free Professional SEO Tools</h1>
+            <p>Boost your website ranking with our collection of 100% free, browser-based SEO utilities.</p>
+            <div class="search-container">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="tool-search" placeholder="Search for a tool (e.g. Meta, Sitemap, Keywords)..." onkeyup="filterTools()">
+            </div>
+        </section>
+
+        <div class="tools-grid" id="tools-container">
+            
+            <!-- 1. META TAG GENERATOR -->
+            <div class="card" data-title="meta tag generator seo description">
+                <div class="card-icon">🏷️</div>
+                <h2>Meta Tag Generator</h2>
+                <p class="card-desc">Generate SEO-friendly meta titles and descriptions for your website.</p>
+                <div class="form-group">
+                    <label>Site Title</label>
+                    <input type="text" id="meta-title" placeholder="Max 60 chars">
+                </div>
+                <div class="form-group">
+                    <label>Site Description</label>
+                    <textarea id="meta-desc" placeholder="Max 160 chars"></textarea>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-calc" onclick="genMeta()">Generate</button>
+                    <button class="btn btn-copy" onclick="copyRes('meta')">Copy Code</button>
+                </div>
+                <div id="meta-res" class="result-panel"><div class="copy-toast">Copied!</div><div class="result-content" id="meta-out"></div></div>
+            </div>
+
+            <!-- 2. ROBOTS.TXT GENERATOR -->
+            <div class="card" data-title="robots.txt generator indexing">
+                <div class="card-icon">🤖</div>
+                <h2>Robots.txt Generator</h2>
+                <p class="card-desc">Create a robots.txt file to guide search engine crawlers.</p>
+                <div class="form-group">
+                    <label>Allow/Disallow</label>
+                    <select id="rob-type"><option value="allow">Allow All</option><option value="dis">Disallow All</option></select>
+                </div>
+                <div class="form-group">
+                    <label>Sitemap URL (Optional)</label>
+                    <input type="text" id="rob-site" placeholder="https://site.com/sitemap.xml">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-calc" onclick="genRobots()">Generate</button>
+                    <button class="btn btn-copy" onclick="copyRes('rob')">Copy</button>
+                </div>
+                <div id="rob-res" class="result-panel"><div class="copy-toast">Copied!</div><div class="result-content" id="rob-out"></div></div>
+            </div>
+
+            <!-- 3. XML SITEMAP GENERATOR (Simple) -->
+            <div class="card" data-title="xml sitemap generator links">
+                <div class="card-icon">🗺️</div>
+                <h2>XML Sitemap Gen</h2>
+                <p class="card-desc">Quickly convert a list of URLs into a valid XML sitemap format.</p>
+                <div class="form-group">
+                    <label>Enter URLs (one per line)</label>
+                    <textarea id="sm-urls" placeholder="https://example.com/"></textarea>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-calc" onclick="genSitemap()">Generate</button>
+                    <button class="btn btn-copy" onclick="copyRes('sm')">Copy</button>
+                </div>
+                <div id="sm-res" class="result-panel"><div class="copy-toast">Copied!</div><div class="result-content" id="sm-out"></div></div>
+            </div>
+
+            <!-- 4. KEYWORD DENSITY CHECKER -->
+            <div class="card" data-title="keyword density checker content analysis">
+                <div class="card-icon">📊</div>
+                <h2>Keyword Density</h2>
+                <p class="card-desc">Analyze your content to find the most used words and phrases.</p>
+                <div class="form-group">
+                    <label>Paste your article/text</label>
+                    <textarea id="kd-text"></textarea>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-calc" onclick="checkDensity()">Analyze</button>
+                    <button class="btn btn-reset" onclick="clearTool('kd')">Clear</button>
+                </div>
+                <div id="kd-res" class="result-panel"><div class="result-content" id="kd-out"></div></div>
+            </div>
+
+            <!-- 5. URL SLUG GENERATOR -->
+            <div class="card" data-title="url slug generator clean urls">
+                <div class="card-icon">🔗</div>
+                <h2>URL Slug Generator</h2>
+                <p class="card-desc">Convert any title into a SEO-friendly, clean URL slug.</p>
+                <div class="form-group">
+                    <label>Post Title</label>
+                    <input type="text" id="slug-in" placeholder="How to use SEO tools?">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-calc" onclick="genSlug()">Generate</button>
+                    <button class="btn btn-copy" onclick="copyRes('slug')">Copy</button>
+                </div>
+                <div id="slug-res" class="result-panel"><div class="copy-toast">Copied!</div><div class="result-content" id="slug-out"></div></div>
+            </div>
+
+            <!-- 6. WORD COUNTER -->
+            <div class="card" data-title="word counter character count">
+                <div class="card-icon">📝</div>
+                <h2>Word Counter</h2>
+                <p class="card-desc">Essential for SEO content length. Counts words, characters, and sentences.</p>
+                <div class="form-group">
+                    <textarea id="wc-in" onkeyup="countWords()"></textarea>
+                </div>
+                <div id="wc-res" class="result-panel" style="display:block;">
+                    <div class="result-content" id="wc-out">Words: 0 | Chars: 0</div>
+                </div>
+            </div>
+
+            <!-- 7. SCHEMA MARKUP (JSON-LD) -->
+            <div class="card" data-title="schema markup generator json-ld">
+                <div class="card-icon">🏗️</div>
+                <h2>Schema (JSON-LD)</h2>
+                <p class="card-desc">Generate Organization schema to help Google understand your brand.</p>
+                <div class="form-group">
+                    <label>Organization Name</label>
+                    <input type="text" id="sch-name">
+                </div>
+                <div class="form-group">
+                    <label>Website URL</label>
+                    <input type="text" id="sch-url">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-calc" onclick="genSchema()">Generate</button>
+                    <button class="btn btn-copy" onclick="copyRes('sch')">Copy</button>
+                </div>
+                <div id="sch-res" class="result-panel"><div class="copy-toast">Copied!</div><div class="result-content" id="sch-out"></div></div>
+            </div>
+
+            <!-- 8. OPEN GRAPH GENERATOR -->
+            <div class="card" data-title="open graph generator social media seo">
+                <div class="card-icon">📱</div>
+                <h2>Open Graph Gen</h2>
+                <p class="card-desc">Generate tags that control how your site looks when shared on Facebook/Twitter.</p>
+                <div class="form-group">
+                    <label>Image URL</label>
+                    <input type="text" id="og-img" placeholder="https://site.com/image.jpg">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-calc" onclick="genOG()">Generate</button>
+                    <button class="btn btn-copy" onclick="copyRes('og')">Copy</button>
+                </div>
+                <div id="og-res" class="result-panel"><div class="copy-toast">Copied!</div><div class="result-content" id="og-out"></div></div>
+            </div>
+
+            <!-- 9. KEYWORD SUGGESTION -->
+            <div class="card" data-title="keyword suggestion tool autocomplete">
+                <div class="card-icon">💡</div>
+                <h2>Keyword Suggest</h2>
+                <p class="card-desc">Get Google autocomplete suggestions for any seed keyword.</p>
+                <div class="form-group">
+                    <label>Seed Keyword</label>
+                    <input type="text" id="ks-in" placeholder="e.g. coffee">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-calc" onclick="getSuggestions()">Get Ideas</button>
+                </div>
+                <div id="ks-res" class="result-panel"><div class="result-content" id="ks-out"></div></div>
+            </div>
+
+            <!-- 10. HTACCESS REDIRECT GEN -->
+            <div class="card" data-title="htaccess redirect generator 301">
+                <div class="card-icon">🛠️</div>
+                <h2>301 Redirect Gen</h2>
+                <p class="card-desc">Generate .htaccess code for permanent 301 redirects.</p>
+                <div class="form-group">
+                    <label>Old Path (e.g. /old-page)</label>
+                    <input type="text" id="red-old">
+                </div>
+                <div class="form-group">
+                    <label>New URL (Full)</label>
+                    <input type="text" id="red-new">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-calc" onclick="genRed()">Generate</button>
+                    <button class="btn btn-copy" onclick="copyRes('red')">Copy</button>
+                </div>
+                <div id="red-res" class="result-panel"><div class="copy-toast">Copied!</div><div class="result-content" id="red-out"></div></div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 SEOMaster Hub. All tools work 100% in your browser.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- CORE UTILS ---
+        function toggleTheme() {
+            const body = document.body;
+            const theme = body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            body.setAttribute('data-theme', theme);
+        }
+
+        function filterTools() {
+            const q = document.getElementById('tool-search').value.toLowerCase();
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                const title = card.getAttribute('data-title').toLowerCase();
+                card.style.display = title.includes(q) ? 'flex' : 'none';
+            });
+        }
+
+        function copyRes(id) {
+            const text = document.getElementById(id + '-out').innerText;
+            if(!text) return;
+            navigator.clipboard.writeText(text);
+            const toast = document.querySelector(`#${id}-res .copy-toast`);
+            toast.style.display = 'block';
+            setTimeout(() => toast.style.display = 'none', 2000);
+        }
+
+        function showResult(id, content) {
+            const panel = document.getElementById(id + '-res');
+            const out = document.getElementById(id + '-out');
+            out.innerText = content;
+            panel.style.display = 'block';
+        }
+
+        // --- TOOL LOGIC ---
+
+        function genMeta() {
+            const t = document.getElementById('meta-title').value;
+            const d = document.getElementById('meta-desc').value;
+            const code = `<title>${t}</title>\n<meta name="description" content="${d}">\n<meta name="robots" content="index, follow">`;
+            showResult('meta', code);
+        }
+
+        function genRobots() {
+            const type = document.getElementById('rob-type').value;
+            const site = document.getElementById('rob-site').value;
+            let code = `User-agent: *\n${type === 'allow' ? 'Allow' : 'Disallow'}: /`;
+            if(site) code += `\n\nSitemap: ${site}`;
+            showResult('rob', code);
+        }
+
+        function genSitemap() {
+            const urls = document.getElementById('sm-urls').value.split('\n');
+            let xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
+            urls.forEach(u => {
+                if(u.trim()) xml += `  <url>\n    <loc>${u.trim()}</loc>\n    <priority>0.80</priority>\n  </url>\n`;
+            });
+            xml += `</urlset>`;
+            showResult('sm', xml);
+        }
+
+        function checkDensity() {
+            const text = document.getElementById('kd-text').value.toLowerCase();
+            const words = text.replace(/[^\w\s]/g, '').split(/\s+/).filter(w => w.length > 3);
+            const freq = {};
+            words.forEach(w => freq[w] = (freq[w] || 0) + 1);
+            const sorted = Object.entries(freq).sort((a,b) => b[1] - a[1]).slice(0, 10);
+            let out = "Top Keywords:\n";
+            sorted.forEach(([w, c]) => out += `${w}: ${c} times (${((c/words.length)*100).toFixed(1)}%)\n`);
+            showResult('kd', out);
+        }
+
+        function genSlug() {
+            const val = document.getElementById('slug-in').value;
+            const slug = val.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+            showResult('slug', slug);
+        }
+
+        function countWords() {
+            const text = document.getElementById('wc-in').value.trim();
+            const words = text ? text.split(/\s+/).length : 0;
+            const chars = text.length;
+            document.getElementById('wc-out').innerText = `Words: ${words} | Chars: ${chars}`;
+        }
+
+        function genSchema() {
+            const n = document.getElementById('sch-name').value;
+            const u = document.getElementById('sch-url').value;
+            const json = {
+                "@context": "https://schema.org",
+                "@type": "Organization",
+                "name": n,
+                "url": u
+            };
+            showResult('sch', JSON.stringify(json, null, 2));
+        }
+
+        function genOG() {
+            const img = document.getElementById('og-img').value;
+            const code = `<meta property="og:type" content="website">\n<meta property="og:image" content="${img}">\n<meta name="twitter:card" content="summary_large_image">`;
+            showResult('og', code);
+        }
+
+        async function getSuggestions() {
+            const q = document.getElementById('ks-in').value;
+            if(!q) return;
+            // Using a simple proxy-free suggestion trick
+            const out = document.getElementById('ks-out');
+            document.getElementById('ks-res').style.display = 'block';
+            out.innerText = "Loading suggestions...";
+            
+            try {
+                // Fetch from a public suggestion API (using jsonp style or open cors)
+                const res = await fetch(`https://suggestqueries.google.com/complete/search?client=firefox&q=${q}`);
+                const data = await res.json();
+                out.innerText = data[1].join('\n');
+            } catch (e) {
+                out.innerText = "Error fetching suggestions. Try a different keyword.";
+            }
+        }
+
+        function genRed() {
+            const o = document.getElementById('red-old').value;
+            const n = document.getElementById('red-new').value;
+            const code = `Redirect 301 ${o} ${n}`;
+            showResult('red', code);
+        }
+    </script>
+</body>
+</html>

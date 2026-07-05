@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free Online Image Tools Hub - Resize, Compress, Convert, Crop, and Edit images instantly in your browser. No upload to server required.">
+    <title>Reelsnip | ReelSnip - Online IMGES Cutter, Compressor & Reels Editor</title>
+    
+    <style>
+        /* --- CSS VARIABLES & THEME --- */
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --radius: 14px;
+            --transition: all 0.3s ease;
+        }
+
+        [data-theme="dark"] {
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+        }
+
+        /* --- GLOBAL STYLES --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+        body { background-color: var(--bg); color: var(--text-main); line-height: 1.6; transition: var(--transition); }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        h1, h2, h3 { color: var(--text-main); font-weight: 700; }
+        ul { list-style: none; }
+        button { cursor: pointer; border: none; outline: none; border-radius: 8px; font-weight: 600; transition: var(--transition); }
+        input[type="number"], input[type="text"], select { 
+            width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border); 
+            background: var(--bg); color: var(--text-main); font-size: 14px;
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header { 
+            background: var(--card-bg); border-bottom: 1px solid var(--border); 
+            position: sticky; top: 0; z-index: 1000; padding: 15px 0; box-shadow: var(--shadow); 
+        }
+        .nav-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 22px; font-weight: 800; color: var(--primary); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+        .nav-actions { display: flex; align-items: center; gap: 15px; }
+        .theme-btn { background: var(--bg); color: var(--text-main); padding: 8px 15px; font-size: 14px; }
+
+        /* --- HERO SECTION --- */
+        .hero { text-align: center; padding: 60px 0 40px; }
+        .hero h1 { font-size: 2.5rem; margin-bottom: 12px; }
+        .hero p { color: var(--text-muted); font-size: 1.1rem; max-width: 600px; margin: 0 auto 30px; }
+        .search-wrap { max-width: 500px; margin: 0 auto; position: relative; }
+        #tool-search { 
+            width: 100%; padding: 15px 20px 15px 45px; border-radius: 50px; 
+            border: 2px solid var(--border); background: var(--card-bg); font-size: 16px; box-shadow: var(--shadow);
+        }
+        .search-icon { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); opacity: 0.5; }
+
+        /* --- TOOLS GRID --- */
+        .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 25px; padding-bottom: 50px; }
+        .tool-card { 
+            background: var(--card-bg); border-radius: var(--radius); padding: 25px; 
+            border: 1px solid var(--border); box-shadow: var(--shadow); transition: var(--transition); 
+            display: flex; flex-direction: column; cursor: pointer;
+        }
+        .tool-card:hover { transform: translateY(-5px); border-color: var(--primary); }
+        .card-icon { font-size: 35px; margin-bottom: 15px; display: block; }
+        .tool-card h3 { font-size: 1.25rem; margin-bottom: 10px; }
+        .tool-card p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 15px; flex-grow: 1; }
+
+        /* --- MODAL / TOOL WORKSPACE --- */
+        .modal { 
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            background: rgba(0,0,0,0.7); z-index: 2000; align-items: center; justify-content: center;
+            backdrop-filter: blur(5px); padding: 20px;
+        }
+        .modal-content { 
+            background: var(--card-bg); width: 100%; max-width: 900px; max-height: 90vh; 
+            overflow-y: auto; border-radius: var(--radius); padding: 30px; position: relative;
+            animation: slideUp 0.3s ease-out;
+        }
+        @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .close-modal { position: absolute; top: 20px; right: 20px; font-size: 28px; cursor: pointer; color: var(--text-muted); }
+
+        /* --- UPLOAD ZONE --- */
+        .upload-area { 
+            border: 2px dashed var(--border); border-radius: 12px; padding: 40px; 
+            text-align: center; cursor: pointer; transition: var(--transition); margin-bottom: 20px;
+        }
+        .upload-area:hover, .upload-area.dragging { border-color: var(--primary); background: rgba(37, 99, 235, 0.05); }
+        .upload-area p { margin-top: 10px; font-weight: 600; color: var(--text-muted); }
+
+        /* --- WORKSPACE LAYOUT --- */
+        .workspace { display: grid; grid-template-columns: 1fr 300px; gap: 30px; margin-top: 20px; }
+        @media (max-width: 768px) { .workspace { grid-template-columns: 1fr; } }
+        
+        .preview-pane { background: var(--bg); border-radius: 10px; padding: 15px; display: flex; align-items: center; justify-content: center; overflow: hidden; min-height: 300px; border: 1px solid var(--border); position: relative; }
+        .preview-pane img, .preview-pane canvas { max-width: 100%; max-height: 500px; border-radius: 4px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        
+        .controls-pane { display: flex; flex-direction: column; gap: 20px; }
+        .control-group { display: flex; flex-direction: column; gap: 8px; }
+        .control-group label { font-size: 13px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+        
+        .btn-main { background: var(--primary); color: white; padding: 12px; width: 100%; font-size: 15px; }
+        .btn-main:hover { background: var(--primary-hover); transform: translateY(-2px); }
+        .btn-reset { background: var(--border); color: var(--text-main); padding: 12px; width: 100%; font-size: 15px; }
+        .btn-reset:hover { opacity: 0.8; }
+
+        /* --- FOOTER --- */
+        footer { border-top: 1px solid var(--border); padding: 40px 0; margin-top: 50px; text-align: center; color: var(--text-muted); font-size: 14px; }
+        #scroll-top { 
+            position: fixed; bottom: 30px; right: 30px; background: var(--primary); color: white; 
+            width: 45px; height: 45px; border-radius: 50%; display: none; align-items: center; justify-content: center;
+            box-shadow: var(--shadow); z-index: 100;
+        }
+
+        /* --- SPECIFIC TOOL ELEMENTS --- */
+        .meta-list { font-size: 14px; }
+        .meta-list li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); }
+        .color-display { height: 100px; border-radius: 8px; margin-bottom: 10px; border: 1px solid var(--border); }
+        .color-val { font-family: monospace; padding: 8px; background: var(--bg); border-radius: 4px; cursor: pointer; font-size: 14px; display: block; margin-top: 5px; }
+    </style>
+</head>
+<body data-theme="light">
+
+    <header>
+        <div class="container nav-content">
+            <a href="#" class="logo"><span>📸</span> ImageMaster</a>
+            <div class="nav-actions">
+                <button class="theme-btn" onclick="toggleTheme()" id="theme-icon">🌙 Dark Mode</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Free Online Image Tools</h1>
+            <p>A professional suite of 10 image editing tools that work entirely in your browser. Fast, secure, and privacy-focused.</p>
+            <div class="search-wrap">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="tool-search" placeholder="Search for a tool (e.g., Resize, Crop, PNG)..." onkeyup="filterTools()">
+            </div>
+        </section>
+
+        <div class="tools-grid" id="tools-container">
+            <!-- 1. IMAGE RESIZER -->
+            <div class="tool-card" onclick="openTool('resizer')">
+                <span class="card-icon">📐</span>
+                <h3>Image Resizer</h3>
+                <p>Change image dimensions by width and height while maintaining quality.</p>
+            </div>
+
+            <!-- 2. IMAGE COMPRESSOR -->
+            <div class="tool-card" onclick="openTool('compressor')">
+                <span class="card-icon">📉</span>
+                <h3>Image Compressor</h3>
+                <p>Reduce file size without significant loss in visual quality.</p>
+            </div>
+
+            <!-- 3. IMAGE CROP -->
+            <div class="tool-card" onclick="openTool('crop')">
+                <span class="card-icon">✂️</span>
+                <h3>Image Crop</h3>
+                <p>Trim edges and select the perfect area of your image.</p>
+            </div>
+
+            <!-- 4. TO PNG -->
+            <div class="tool-card" onclick="openTool('topng')">
+                <span class="card-icon">📁</span>
+                <h3>PNG Converter</h3>
+                <p>Convert any image format (JPG, WebP, BMP) to a high-quality PNG.</p>
+            </div>
+
+            <!-- 5. TO JPG -->
+            <div class="tool-card" onclick="openTool('tojpg')">
+                <span class="card-icon">🖼️</span>
+                <h3>JPG Converter</h3>
+                <p>Convert images to JPG format with adjustable quality settings.</p>
+            </div>
+
+            <!-- 6. ROTATE & FLIP -->
+            <div class="tool-card" onclick="openTool('rotate')">
+                <span class="card-icon">🔄</span>
+                <h3>Rotate & Flip</h3>
+                <p>Rotate images 90-270 degrees or flip them vertically/horizontally.</p>
+            </div>
+
+            <!-- 7. COLOR PICKER -->
+            <div class="tool-card" onclick="openTool('colorpicker')">
+                <span class="card-icon">🎨</span>
+                <h3>Color Picker</h3>
+                <p>Identify and extract HEX/RGB color codes directly from your image.</p>
+            </div>
+
+            <!-- 8. METADATA VIEWER -->
+            <div class="tool-card" onclick="openTool('metadata')">
+                <span class="card-icon">ℹ️</span>
+                <h3>Metadata Viewer</h3>
+                <p>View hidden details like dimensions, file size, and creation date.</p>
+            </div>
+
+            <!-- 9. GRAYSCALE -->
+            <div class="tool-card" onclick="openTool('grayscale')">
+                <span class="card-icon">🌑</span>
+                <h3>Grayscale</h3>
+                <p>Convert vibrant colored photos into artistic black and white images.</p>
+            </div>
+
+            <!-- 10. PREVIEW & INFO -->
+            <div class="tool-card" onclick="openTool('preview')">
+                <span class="card-icon">👁️</span>
+                <h3>Smart Preview</h3>
+                <p>Instant drag-and-drop preview with detailed file analysis.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- WORKSPACE MODAL -->
+    <div class="modal" id="tool-modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h2 id="workspace-title">Tool Name</h2>
+            <p id="workspace-desc" style="color: var(--text-muted); font-size: 14px; margin-bottom: 20px;">Tool description goes here.</p>
+
+            <div class="upload-area" id="drop-zone">
+                <span style="font-size: 40px;">📂</span>
+                <p>Click or Drag & Drop Image Here</p>
+                <input type="file" id="file-input" accept="image/*" style="display: none;">
+            </div>
+
+            <div class="workspace" id="workspace-area" style="display: none;">
+                <div class="preview-pane">
+                    <canvas id="main-canvas" style="display: none;"></canvas>
+                    <img id="main-preview" src="" alt="Preview">
+                </div>
+
+                <div class="controls-pane">
+                    <div id="dynamic-controls">
+                        <!-- Controls for specific tools will be injected here -->
+                    </div>
+                    
+                    <button class="btn-main" id="action-btn">Download Result</button>
+                    <button class="btn-reset" onclick="resetWorkspace()">Reset</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 ImageMaster Hub. Secure Browser-Side Processing.</p>
+        </div>
+    </footer>
+
+    <button id="scroll-top" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</button>
+
+    <script>
+        /* --- CORE APP LOGIC --- */
+        let currentTool = '';
+        let originalImage = new Image();
+        let currentFileName = '';
+
+        const dropZone = document.getElementById('drop-zone');
+        const fileInput = document.getElementById('file-input');
+        const mainPreview = document.getElementById('main-preview');
+        const mainCanvas = document.getElementById('main-canvas');
+        const workspaceArea = document.getElementById('workspace-area');
+        const ctx = mainCanvas.getContext('2d');
+
+        // Theme Toggle
+        function toggleTheme() {
+            const body = document.body;
+            const btn = document.getElementById('theme-icon');
+            const isDark = body.getAttribute('data-theme') === 'dark';
+            body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+            btn.innerHTML = isDark ? '🌙 Dark Mode' : '☀️ Light Mode';
+        }
+
+        // Search Filter
+        function filterTools() {
+            const q = document.getElementById('tool-search').value.toLowerCase();
+            document.querySelectorAll('.tool-card').forEach(card => {
+                const title = card.querySelector('h3').innerText.toLowerCase();
+                card.style.display = title.includes(q) ? 'flex' : 'none';
+            });
+        }
+
+        // Open Tool Workspace
+        function openTool(toolId) {
+            currentTool = toolId;
+            document.getElementById('tool-modal').style.display = 'flex';
+            resetWorkspace();
+            
+            const titles = {
+                resizer: 'Image Resizer', compressor: 'Image Compressor', crop: 'Image Cropper',
+                topng: 'Convert to PNG', tojpg: 'Convert to JPG', rotate: 'Rotate & Flip',
+                colorpicker: 'Color Picker', metadata: 'Metadata Viewer', grayscale: 'Grayscale Converter',
+                preview: 'Smart Preview Tool'
+            };
+            const descs = {
+                resizer: 'Set new dimensions for your image.',
+                compressor: 'Adjust quality to reduce file size.',
+                crop: 'Select the area you want to keep.',
+                topng: 'Convert files to lossless PNG format.',
+                tojpg: 'Convert files to JPG format with quality control.',
+                rotate: 'Adjust orientation and mirroring.',
+                colorpicker: 'Click the image to pick a specific color code.',
+                metadata: 'Deep dive into image file information.',
+                grayscale: 'Apply black and white filter to your image.',
+                preview: 'View image in full size with technical details.'
+            };
+            document.getElementById('workspace-title').innerText = titles[toolId];
+            document.getElementById('workspace-desc').innerText = descs[toolId];
+        }
+
+        function closeModal() {
+            document.getElementById('tool-modal').style.display = 'none';
+        }
+
+        // Drag & Drop
+        dropZone.onclick = () => fileInput.click();
+        dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('dragging'); });
+        dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragging'));
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('dragging');
+            if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+        });
+        fileInput.onchange = (e) => { if (e.target.files.length) handleFile(e.target.files[0]); };
+
+        function handleFile(file) {
+            if (!file.type.startsWith('image/')) return alert('Please upload a valid image file.');
+            currentFileName = file.name;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                originalImage.onload = () => {
+                    dropZone.style.display = 'none';
+                    workspaceArea.style.display = 'grid';
+                    initToolWorkspace(file);
+                };
+                originalImage.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function resetWorkspace() {
+            dropZone.style.display = 'block';
+            workspaceArea.style.display = 'none';
+            mainCanvas.style.display = 'none';
+            mainPreview.style.display = 'block';
+            mainPreview.src = '';
+            fileInput.value = '';
+            document.getElementById('dynamic-controls').innerHTML = '';
+            document.getElementById('action-btn').onclick = downloadResult;
+            document.getElementById('action-btn').style.display = 'block';
+        }
+
+        /* --- TOOL INITIALIZATION --- */
+        function initToolWorkspace(fileInfo) {
+            const controls = document.getElementById('dynamic-controls');
+            mainPreview.src = originalImage.src;
+            
+            // Logic based on tool
+            switch(currentTool) {
+                case 'resizer':
+                    controls.innerHTML = `
+                        <div class="control-group">
+                            <label>Width (px)</label>
+                            <input type="number" id="res-w" value="${originalImage.width}" oninput="syncResize('w')">
+                        </div>
+                        <div class="control-group">
+                            <label>Height (px)</label>
+                            <input type="number" id="res-h" value="${originalImage.height}" oninput="syncResize('h')">
+                        </div>
+                        <div class="control-group" style="flex-direction:row; align-items:center;">
+                            <input type="checkbox" id="res-ratio" checked style="width:20px; margin-right:10px;">
+                            <label>Maintain Aspect Ratio</label>
+                        </div>`;
+                    break;
+                case 'compressor':
+                    controls.innerHTML = `
+                        <div class="control-group">
+                            <label>Quality (10% - 100%)</label>
+                            <input type="range" id="comp-q" min="0.1" max="1.0" step="0.1" value="0.8" style="width:100%">
+                            <p id="comp-val" style="text-align:center; font-size:12px; font-weight:bold;">80%</p>
+                        </div>`;
+                    document.getElementById('comp-q').oninput = (e) => document.getElementById('comp-val').innerText = Math.round(e.target.value * 100) + '%';
+                    break;
+                case 'crop':
+                    controls.innerHTML = `<p style="font-size:13px; color:var(--text-muted);">This basic tool crops the center 80% square of the image. For custom cropping, browser libraries are usually required.</p>`;
+                    break;
+                case 'tojpg':
+                    controls.innerHTML = `
+                        <div class="control-group">
+                            <label>Export Quality</label>
+                            <input type="range" id="jpg-q" min="0.1" max="1.0" step="0.1" value="0.9" style="width:100%">
+                        </div>`;
+                    break;
+                case 'rotate':
+                    controls.innerHTML = `
+                        <div class="control-group">
+                            <label>Action</label>
+                            <button class="btn-reset" onclick="applyRotate(90)">Rotate 90° Clockwise</button>
+                            <button class="btn-reset" onclick="applyFlip('h')">Flip Horizontal</button>
+                            <button class="btn-reset" onclick="applyFlip('v')">Flip Vertical</button>
+                        </div>`;
+                    break;
+                case 'colorpicker':
+                    controls.innerHTML = `
+                        <div class="control-group">
+                            <label>Selected Color</label>
+                            <div class="color-display" id="color-box" style="background:#000;"></div>
+                            <span class="color-val" id="hex-val" onclick="copyToClip(this)">#000000</span>
+                            <span class="color-val" id="rgb-val" onclick="copyToClip(this)">rgb(0,0,0)</span>
+                            <p style="font-size:11px; margin-top:5px;">Click the image to pick color</p>
+                        </div>`;
+                    mainPreview.onclick = (e) => pickColor(e);
+                    break;
+                case 'metadata':
+                    const date = new Date(fileInfo.lastModified).toLocaleDateString();
+                    controls.innerHTML = `
+                        <ul class="meta-list">
+                            <li><span>Name:</span> <b>${fileInfo.name}</b></li>
+                            <li><span>Format:</span> <b>${fileInfo.type.split('/')[1].toUpperCase()}</b></li>
+                            <li><span>Size:</span> <b>${(fileInfo.size / 1024).toFixed(1)} KB</b></li>
+                            <li><span>Dimensions:</span> <b>${originalImage.width} x ${originalImage.height}</b></li>
+                            <li><span>Modified:</span> <b>${date}</b></li>
+                        </ul>`;
+                    break;
+                case 'grayscale':
+                    controls.innerHTML = `<p style="font-size:13px;">Applying Grayscale Filter...</p>`;
+                    applyGrayscale();
+                    break;
+                case 'preview':
+                    document.getElementById('action-btn').style.display = 'none';
+                    controls.innerHTML = `<p style="font-size:13px; font-weight:bold;">Image Preview Loaded Successfully.</p>`;
+                    break;
+            }
+        }
+
+        /* --- TOOL PROCESSING FUNCTIONS --- */
+        function syncResize(mode) {
+            const wInput = document.getElementById('res-w');
+            const hInput = document.getElementById('res-h');
+            const ratio = originalImage.width / originalImage.height;
+            if(document.getElementById('res-ratio').checked) {
+                if(mode === 'w') hInput.value = Math.round(wInput.value / ratio);
+                else wInput.value = Math.round(hInput.value * ratio);
+            }
+        }
+
+        function downloadResult() {
+            let finalDataUrl = '';
+            mainCanvas.width = originalImage.width;
+            mainCanvas.height = originalImage.height;
+
+            switch(currentTool) {
+                case 'resizer':
+                    mainCanvas.width = document.getElementById('res-w').value;
+                    mainCanvas.height = document.getElementById('res-h').value;
+                    ctx.drawImage(originalImage, 0, 0, mainCanvas.width, mainCanvas.height);
+                    finalDataUrl = mainCanvas.toDataURL('image/png');
+                    break;
+                case 'compressor':
+                    const q = parseFloat(document.getElementById('comp-q').value);
+                    ctx.drawImage(originalImage, 0, 0);
+                    finalDataUrl = mainCanvas.toDataURL('image/jpeg', q);
+                    break;
+                case 'crop':
+                    const size = Math.min(originalImage.width, originalImage.height) * 0.8;
+                    mainCanvas.width = size; mainCanvas.height = size;
+                    ctx.drawImage(originalImage, (originalImage.width - size)/2, (originalImage.height - size)/2, size, size, 0, 0, size, size);
+                    finalDataUrl = mainCanvas.toDataURL('image/png');
+                    break;
+                case 'topng':
+                    ctx.drawImage(originalImage, 0, 0);
+                    finalDataUrl = mainCanvas.toDataURL('image/png');
+                    break;
+                case 'tojpg':
+                    const jq = parseFloat(document.getElementById('jpg-q').value);
+                    ctx.drawImage(originalImage, 0, 0);
+                    finalDataUrl = mainCanvas.toDataURL('image/jpeg', jq);
+                    break;
+                case 'grayscale':
+                    applyGrayscale(); // already does canvas
+                    finalDataUrl = mainCanvas.toDataURL('image/png');
+                    break;
+                case 'rotate':
+                    // Current rotation state would need tracking variables, for this demo we'll use a static 90deg from original
+                    mainCanvas.width = originalImage.height;
+                    mainCanvas.height = originalImage.width;
+                    ctx.translate(mainCanvas.width/2, mainCanvas.height/2);
+                    ctx.rotate(90 * Math.PI / 180);
+                    ctx.drawImage(originalImage, -originalImage.width/2, -originalImage.height/2);
+                    finalDataUrl = mainCanvas.toDataURL('image/png');
+                    break;
+                default:
+                    finalDataUrl = originalImage.src;
+            }
+
+            const link = document.createElement('a');
+            link.download = 'edited_' + currentFileName;
+            link.href = finalDataUrl;
+            link.click();
+        }
+
+        // Color Picker Logic
+        function pickColor(e) {
+            const tempCanvas = document.createElement('canvas');
+            const tCtx = tempCanvas.getContext('2d');
+            tempCanvas.width = mainPreview.width;
+            tempCanvas.height = mainPreview.height;
+            tCtx.drawImage(mainPreview, 0, 0, mainPreview.width, mainPreview.height);
+            
+            const rect = mainPreview.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const pixel = tCtx.getImageData(x, y, 1, 1).data;
+            const hex = "#" + ("000000" + ((pixel[0] << 16) | (pixel[1] << 8) | pixel[2]).toString(16)).slice(-6);
+            const rgb = `rgb(${pixel[0]},${pixel[1]},${pixel[2]})`;
+            
+            document.getElementById('color-box').style.background = hex;
+            document.getElementById('hex-val').innerText = hex.toUpperCase();
+            document.getElementById('rgb-val').innerText = rgb;
+        }
+
+        function applyGrayscale() {
+            mainCanvas.style.display = 'block';
+            mainPreview.style.display = 'none';
+            mainCanvas.width = originalImage.width;
+            mainCanvas.height = originalImage.height;
+            ctx.filter = 'grayscale(100%)';
+            ctx.drawImage(originalImage, 0, 0);
+        }
+
+        // Helper for Rotate in UI (Simple visualization)
+        let rotationAngle = 0;
+        function applyRotate(deg) {
+            rotationAngle = (rotationAngle + deg) % 360;
+            mainPreview.style.transform = `rotate(${rotationAngle}deg)`;
+        }
+        function applyFlip(dir) {
+            const currentTransform = mainPreview.style.transform || "";
+            if(dir === 'h') mainPreview.style.transform = currentTransform + " scaleX(-1)";
+            else mainPreview.style.transform = currentTransform + " scaleY(-1)";
+        }
+
+        function copyToClip(el) {
+            navigator.clipboard.writeText(el.innerText);
+            const originalText = el.innerText;
+            el.innerText = 'Copied!';
+            setTimeout(() => el.innerText = originalText, 1000);
+        }
+
+        window.onscroll = function() {
+            const scrollBtn = document.getElementById("scroll-top");
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                scrollBtn.style.display = "flex";
+            } else {
+                scrollBtn.style.display = "none";
+            }
+        };
+    </script>
+</body>
+</html>

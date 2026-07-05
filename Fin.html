@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free Online Finance Calculators. Calculate EMI, SIP, GST, Compound Interest, and more with our professional financial tools.">
+    <title>Finance Tools Hub | 10+ Professional Financial Calculators</title>
+    
+    <style>
+        /* --- CSS VARIABLES & THEMES --- */
+        :root {
+            --primary-fin: #0f172a;
+            --accent-fin: #10b981;
+            --bg-body: #f1f5f9;
+            --bg-card: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --radius: 16px;
+            --transition: all 0.3s ease;
+        }
+
+        [data-theme="dark"] {
+            --bg-body: #020617;
+            --bg-card: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --primary-fin: #38bdf8;
+        }
+
+        /* --- BASE STYLES --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', system-ui, sans-serif; }
+        body { background-color: var(--bg-body); color: var(--text-main); line-height: 1.6; transition: var(--transition); }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        
+        /* --- HEADER --- */
+        header { background: var(--bg-card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 1000; padding: 15px 0; box-shadow: var(--shadow); }
+        .nav-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 22px; font-weight: 800; color: var(--primary-fin); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+        .theme-toggle { background: var(--primary-fin); color: white; border: none; padding: 8px 16px; border-radius: 30px; cursor: pointer; font-size: 14px; font-weight: 600; }
+
+        /* --- HERO --- */
+        .hero { text-align: center; padding: 60px 0 40px; }
+        .hero h1 { font-size: 2.5rem; color: var(--primary-fin); margin-bottom: 10px; }
+        .hero p { color: var(--text-muted); max-width: 600px; margin: 0 auto 30px; }
+        .search-box { max-width: 500px; margin: 0 auto; position: relative; }
+        #tool-search { width: 100%; padding: 14px 20px 14px 50px; border-radius: 50px; border: 2px solid var(--border); background: var(--bg-card); color: var(--text-main); font-size: 16px; outline: none; }
+        #tool-search:focus { border-color: var(--accent-fin); }
+        .search-icon { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); opacity: 0.5; }
+
+        /* --- GRID & CARDS --- */
+        .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 25px; padding: 40px 0; }
+        .card { background: var(--bg-card); border-radius: var(--radius); padding: 25px; border: 1px solid var(--border); box-shadow: var(--shadow); transition: var(--transition); display: flex; flex-direction: column; }
+        .card:hover { transform: translateY(-5px); border-color: var(--accent-fin); }
+        .card-icon { font-size: 30px; margin-bottom: 15px; background: rgba(16, 185, 129, 0.1); width: 55px; height: 55px; display: flex; align-items: center; justify-content: center; border-radius: 12px; }
+        .card h2 { font-size: 1.25rem; margin-bottom: 10px; }
+        .card-desc { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px; flex-grow: 1; }
+
+        /* --- INPUTS & BUTTONS --- */
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; color: var(--text-muted); }
+        input, select { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-body); color: var(--text-main); font-size: 14px; outline: none; }
+        .btn-group { display: flex; gap: 10px; margin-top: 10px; }
+        .btn { flex: 1; padding: 12px; border-radius: 8px; border: none; font-weight: 700; cursor: pointer; transition: 0.2s; }
+        .btn-calc { background: var(--accent-fin); color: white; }
+        .btn-reset { background: var(--border); color: var(--text-main); }
+        .btn:hover { opacity: 0.9; }
+
+        /* --- RESULTS --- */
+        .result-panel { margin-top: 20px; padding: 15px; border-radius: 10px; background: rgba(16, 185, 129, 0.05); border-left: 4px solid var(--accent-fin); display: none; animation: fadeIn 0.4s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .res-label { font-size: 0.8rem; text-transform: uppercase; font-weight: 700; color: var(--text-muted); }
+        .res-value { font-size: 1.4rem; font-weight: 800; color: var(--accent-fin); display: block; }
+        .res-detail { font-size: 0.85rem; margin-top: 5px; color: var(--text-main); border-top: 1px solid var(--border); padding-top: 5px; }
+
+        /* --- FOOTER --- */
+        footer { padding: 50px 0; text-align: center; border-top: 1px solid var(--border); margin-top: 40px; }
+        .disclaimer { font-size: 12px; color: var(--text-muted); max-width: 700px; margin: 0 auto 20px; padding: 15px; background: #fffbeb; border: 1px solid #fef3c7; border-radius: 8px; color: #92400e; }
+        #scroll-top { position: fixed; bottom: 30px; right: 30px; background: var(--accent-fin); color: white; border: none; width: 45px; height: 45px; border-radius: 50%; cursor: pointer; display: none; align-items: center; justify-content: center; font-size: 20px; box-shadow: var(--shadow); }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .tools-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-content">
+            <a href="#" class="logo"><span>💰</span> FinanceHub</a>
+            <button class="theme-toggle" id="theme-btn">🌙 Dark Mode</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Financial Calculators</h1>
+            <p>Smart, accurate, and easy-to-use tools for loans, investments, taxes, and daily financial planning.</p>
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="tool-search" placeholder="Search (e.g. EMI, SIP, GST)..." onkeyup="filterTools()">
+            </div>
+        </section>
+
+        <div class="tools-grid" id="tools-container">
+            
+            <!-- 1. EMI CALCULATOR -->
+            <div class="card" data-title="emi calculator loan monthly payment">
+                <div class="card-icon">🏠</div>
+                <h2>EMI Calculator</h2>
+                <p class="card-desc">Calculate your monthly installments for Home, Car, or Personal loans.</p>
+                <div class="form-group">
+                    <label>Loan Amount</label>
+                    <input type="number" id="emi-p" placeholder="e.g. 500000">
+                </div>
+                <div class="form-group">
+                    <label>Interest Rate (p.a %)</label>
+                    <input type="number" id="emi-r" placeholder="e.g. 8.5">
+                </div>
+                <div class="form-group">
+                    <label>Tenure (Months)</label>
+                    <input type="number" id="emi-n" placeholder="e.g. 24">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-calc" onclick="calcEMI()">Calculate</button>
+                    <button class="btn btn-reset" onclick="resetTool('emi')">Reset</button>
+                </div>
+                <div id="emi-res" class="result-panel">
+                    <span class="res-label">Monthly EMI</span>
+                    <span class="res-value" id="emi-val">0</span>
+                    <div class="res-detail" id="emi-det"></div>
+                </div>
+            </div>
+
+            <!-- 2. SIP CALCULATOR -->
+            <div class="card" data-title="sip calculator mutual fund investment">
+                <div class="card-icon">📈</div>
+                <h2>SIP Calculator</h2>
+                <p class="card-desc">Estimate the future value of your monthly Mutual Fund investments (SIP).</p>
+                <div class="form-group">
+                    <label>Monthly Investment</label>
+                    <input type="number" id="sip-m" placeholder="e.g. 5000">
+                </div>
+                <div class="form-group">
+                    <label>Expected Return (% p.a)</label>
+                    <input type="number" id="sip-r" placeholder="e.g. 12">
+                </div>
+                <div class="form-group">
+                    <label>Time Period (Years)</label>
+                    <input type="number" id="sip-y" placeholder="e.g. 10">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-calc" onclick="calcSIP()">Calculate</button>
+                    <button class="btn btn-reset" onclick="resetTool('sip')">Reset</button>
+                </div>
+                <div id="sip-res" class="result-panel">
+                    <span class="res-label">Future Value</span>
+                    <span class="res-value" id="sip-val">0</span>
+                    <div class="res-detail" id="sip-det"></div>
+                </div>
+            </div>
+
+            <!-- 3. GST CALCULATOR -->
+            <div class="card" data-title="gst calculator tax vat sales">
+                <div class="card-icon">💼</div>
+                <h2>GST Calculator</h2>
+                <p class="card-desc">Easily add or remove GST from a product's price.</p>
+                <div class="form-group">
+                    <label>Amount</label>
+                    <input type="number" id="gst-a">
+                </div>
+                <div class="form-group">
+                    <label>GST Rate (%)</label>
+                    <select id="gst-r">
+                        <option value="5">5%</option>
+                        <option value="12">12%</option>
+                        <option value="18" selected>18%</option>
+                        <option value="28">28%</option>
+                    </select>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-calc" onclick="calcGST('add')">Add GST</button>
+                    <button class="btn btn-calc" style="background:#6366f1" onclick="calcGST('remove')">Remove GST</button>
+                </div>
+                <div id="gst-res" class="result-panel">
+                    <span class="res-label">Total Amount</span>
+                    <span class="res-value" id="gst-val">0</span>
+                    <div class="res-detail" id="gst-det"></div>
+                </div>
+            </div>
+
+            <!-- 4. COMPOUND INTEREST -->
+            <div class="card" data-title="compound interest calculator savings">
+                <div class="card-icon">💹</div>
+                <h2>Compound Interest</h2>
+                <p class="card-desc">Calculate how your savings grow over time with annual compounding.</p>
+                <div class="form-group">
+                    <label>Principal Amount</label>
+                    <input type="number" id="ci-p">
+                </div>
+                <div class="form-group" style="display:flex; gap:10px;">
+                    <div style="flex:1"><label>Rate (%)</label><input type="number" id="ci-r"></div>
+                    <div style="flex:1"><label>Years</label><input type="number" id="ci-t"></div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-calc" onclick="calcCI()">Calculate</button>
+                    <button class="btn btn-reset" onclick="resetTool('ci')">Reset</button>
+                </div>
+                <div id="ci-res" class="result-panel">
+                    <span class="res-label">Final Maturity</span>
+                    <span class="res-value" id="ci-val">0</span>
+                </div>
+            </div>
+
+            <!-- 5. FD CALCULATOR -->
+            <div class="card" data-title="fd calculator fixed deposit savings">
+                <div class="card-icon">🔒</div>
+                <h2>FD Calculator</h2>
+                <p class="card-desc">Calculate maturity amount and interest earned on Fixed Deposits (Quarterly).</p>
+                <div class="form-group">
+                    <label>Deposit Amount</label>
+                    <input type="number" id="fd-p">
+                </div>
+                <div class="form-group" style="display:flex; gap:10px;">
+                    <div style="flex:1"><label>Rate (%)</label><input type="number" id="fd-r"></div>
+                    <div style="flex:1"><label>Tenure (Y)</label><input type="number" id="fd-t"></div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-calc" onclick="calcFD()">Calculate</button>
+                    <button class="btn btn-reset" onclick="resetTool('fd')">Reset</button>
+                </div>
+                <div id="fd-res" class="result-panel">
+                    <span class="res-label">Maturity Value</span>
+                    <span class="res-value" id="fd-val">0</span>
+                    <div class="res-detail" id="fd-det"></div>
+                </div>
+            </div>
+
+            <!-- 6. SIMPLE INTEREST -->
+            <div class="card" data-title="simple interest calculator">
+                <div class="card-icon">🔢</div>
+                <h2>Simple Interest</h2>
+                <p class="card-desc">Quickly find the interest on a loan or investment using P × R × T.</p>
+                <div class="form-group">
+                    <label>Principal</label>
+                    <input type="number" id="si-p">
+                </div>
+                <div class="form-group" style="display:flex; gap:10px;">
+                    <div style="flex:1"><label>Rate (%)</label><input type="number" id="si-r"></div>
+                    <div style="flex:1"><label>Time (Y)</label><input type="number" id="si-t"></div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-calc" onclick="calcSI()">Calculate</button>
+                    <button class="btn btn-reset" onclick="resetTool('si')">Reset</button>
+                </div>
+                <div id="si-res" class="result-panel">
+                    <span class="res-label">Interest Amount</span>
+                    <span class="res-value" id="si-val">0</span>
+                </div>
+            </div>
+
+            <!-- 7. LUMPSUM CALCULATOR -->
+            <div class="card" data-title="lumpsum calculator mutual fund investment">
+                <div class="card-icon">💰</div>
+                <h2>Lumpsum Calculator</h2>
+                <p class="card-desc">See the future value of a one-time investment in mutual funds or stocks.</p>
+                <div class="form-group">
+                    <label>Total Investment</label>
+                    <input type="number" id="ls-p">
+                </div>
+                <div class="form-group" style="display:flex; gap:10px;">
+                    <div style="flex:1"><label>Return (%)</label><input type="number" id="ls-r"></div>
+                    <div style="flex:1"><label>Years</label><input type="number" id="ls-t"></div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-calc" onclick="calcLS()">Calculate</button>
+                    <button class="btn btn-reset" onclick="resetTool('ls')">Reset</button>
+                </div>
+                <div id="ls-res" class="result-panel">
+                    <span class="res-label">Estimated Returns</span>
+                    <span class="res-value" id="ls-val">0</span>
+                </div>
+            </div>
+
+            <!-- 8. DISCOUNT CALCULATOR -->
+            <div class="card" data-title="discount calculator shopping sale price">
+                <div class="card-icon">🏷️</div>
+                <h2>Discount Calculator</h2>
+                <p class="card-desc">Calculate the final price and your savings after a discount.</p>
+                <div class="form-group">
+                    <label>Original Price</label>
+                    <input type="number" id="ds-p">
+                </div>
+                <div class="form-group">
+                    <label>Discount %</label>
+                    <input type="number" id="ds-d">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-calc" onclick="calcDS()">Calculate</button>
+                    <button class="btn btn-reset" onclick="resetTool('ds')">Reset</button>
+                </div>
+                <div id="ds-res" class="result-panel">
+                    <span class="res-label">Sale Price</span>
+                    <span class="res-value" id="ds-val">0</span>
+                    <div class="res-detail" id="ds-det"></div>
+                </div>
+            </div>
+
+            <!-- 9. INFLATION CALCULATOR -->
+            <div class="card" data-title="inflation calculator future cost purchasing power">
+                <div class="card-icon">🎈</div>
+                <h2>Inflation Calculator</h2>
+                <p class="card-desc">See what a specific amount will be worth in the future due to inflation.</p>
+                <div class="form-group">
+                    <label>Current Value</label>
+                    <input type="number" id="inf-v">
+                </div>
+                <div class="form-group" style="display:flex; gap:10px;">
+                    <div style="flex:1"><label>Inflation (%)</label><input type="number" id="inf-r"></div>
+                    <div style="flex:1"><label>Years</label><input type="number" id="inf-t"></div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-calc" onclick="calcInf()">Calculate</button>
+                    <button class="btn btn-reset" onclick="resetTool('inf')">Reset</button>
+                </div>
+                <div id="inf-res" class="result-panel">
+                    <span class="res-label">Future Cost</span>
+                    <span class="res-value" id="inf-val">0</span>
+                </div>
+            </div>
+
+            <!-- 10. CURRENCY (MANUAL) -->
+            <div class="card" data-title="currency converter exchange rate">
+                <div class="card-icon">💱</div>
+                <h2>Currency Converter</h2>
+                <p class="card-desc">Convert between currencies using your custom exchange rate.</p>
+                <div class="form-group">
+                    <label>Amount to Convert</label>
+                    <input type="number" id="curr-a">
+                </div>
+                <div class="form-group">
+                    <label>Exchange Rate (1 to X)</label>
+                    <input type="number" id="curr-r" placeholder="e.g. 83.5">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-calc" onclick="calcCurr()">Convert</button>
+                    <button class="btn btn-reset" onclick="resetTool('curr')">Reset</button>
+                </div>
+                <div id="curr-res" class="result-panel">
+                    <span class="res-label">Converted Value</span>
+                    <span class="res-value" id="curr-val">0</span>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="disclaimer">
+                <strong>Disclaimer:</strong> These financial tools are for informational purposes only. The accuracy of the calculations is not guaranteed. Please consult a professional financial advisor before making any investment or loan decisions.
+            </div>
+            <p>&copy; 2024 FinanceHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <button id="scroll-top">↑</button>
+
+    <script>
+        /* --- CORE LOGIC --- */
+        const themeBtn = document.getElementById('theme-btn');
+        themeBtn.addEventListener('click', () => {
+            const dark = document.body.getAttribute('data-theme') === 'dark';
+            document.body.setAttribute('data-theme', dark ? 'light' : 'dark');
+            themeBtn.innerText = dark ? '🌙 Dark Mode' : '☀️ Light Mode';
+        });
+
+        function filterTools() {
+            const q = document.getElementById('tool-search').value.toLowerCase();
+            document.querySelectorAll('.card').forEach(c => {
+                c.style.display = c.getAttribute('data-title').includes(q) ? 'flex' : 'none';
+            });
+        }
+
+        function fmt(v) { return new Intl.NumberFormat('en-IN').format(Math.round(v)); }
+
+        function showRes(id, val, detail = '') {
+            document.getElementById(id + '-res').style.display = 'block';
+            document.getElementById(id + '-val').innerText = val;
+            if(detail) document.getElementById(id + '-det').innerHTML = detail;
+        }
+
+        function resetTool(id) {
+            const inputs = document.querySelectorAll(`[id^="${id}-"]`);
+            inputs.forEach(i => { if(i.tagName === 'INPUT') i.value = ''; });
+            document.getElementById(id + '-res').style.display = 'none';
+        }
+
+        /* --- CALCULATORS --- */
+
+        function calcEMI() {
+            const p = parseFloat(document.getElementById('emi-p').value);
+            const r = parseFloat(document.getElementById('emi-r').value) / 12 / 100;
+            const n = parseFloat(document.getElementById('emi-n').value);
+            if(!p || !r || !n) return;
+            const emi = p * r * (Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1));
+            const total = emi * n;
+            showRes('emi', fmt(emi), `Total Payable: <b>${fmt(total)}</b><br>Total Interest: <b>${fmt(total - p)}</b>`);
+        }
+
+        function calcSIP() {
+            const m = parseFloat(document.getElementById('sip-m').value);
+            const r = parseFloat(document.getElementById('sip-r').value) / 12 / 100;
+            const n = parseFloat(document.getElementById('sip-y').value) * 12;
+            if(!m || !r || !n) return;
+            const fv = m * ((Math.pow(1 + r, n) - 1) / r) * (1 + r);
+            const invested = m * n;
+            showRes('sip', fmt(fv), `Invested: <b>${fmt(invested)}</b><br>Wealth Gain: <b>${fmt(fv - invested)}</b>`);
+        }
+
+        function calcGST(type) {
+            const a = parseFloat(document.getElementById('gst-a').value);
+            const r = parseFloat(document.getElementById('gst-r').value);
+            if(!a) return;
+            let total, gst;
+            if(type === 'add') {
+                gst = a * (r / 100);
+                total = a + gst;
+            } else {
+                total = a / (1 + (r / 100));
+                gst = a - total;
+            }
+            showRes('gst', fmt(total), `GST Amount: <b>${fmt(gst)}</b>`);
+        }
+
+        function calcCI() {
+            const p = parseFloat(document.getElementById('ci-p').value);
+            const r = parseFloat(document.getElementById('ci-r').value) / 100;
+            const t = parseFloat(document.getElementById('ci-t').value);
+            if(!p || !r || !t) return;
+            const val = p * Math.pow((1 + r), t);
+            showRes('ci', fmt(val));
+        }
+
+        function calcFD() {
+            const p = parseFloat(document.getElementById('fd-p').value);
+            const r = parseFloat(document.getElementById('fd-r').value) / 100;
+            const t = parseFloat(document.getElementById('fd-t').value);
+            if(!p || !r || !t) return;
+            // FD usually compounds quarterly
+            const val = p * Math.pow((1 + r/4), 4*t);
+            showRes('fd', fmt(val), `Interest Earned: <b>${fmt(val - p)}</b>`);
+        }
+
+        function calcSI() {
+            const p = parseFloat(document.getElementById('si-p').value);
+            const r = parseFloat(document.getElementById('si-r').value);
+            const t = parseFloat(document.getElementById('si-t').value);
+            if(!p || !r || !t) return;
+            showRes('si', fmt((p * r * t) / 100));
+        }
+
+        function calcLS() {
+            const p = parseFloat(document.getElementById('ls-p').value);
+            const r = parseFloat(document.getElementById('ls-r').value) / 100;
+            const t = parseFloat(document.getElementById('ls-t').value);
+            if(!p || !r || !t) return;
+            const val = p * Math.pow((1 + r), t);
+            showRes('ls', fmt(val));
+        }
+
+        function calcDS() {
+            const p = parseFloat(document.getElementById('ds-p').value);
+            const d = parseFloat(document.getElementById('ds-d').value);
+            if(!p || isNaN(d)) return;
+            const off = p * (d/100);
+            showRes('ds', fmt(p - off), `You Save: <b>${fmt(off)}</b>`);
+        }
+
+        function calcInf() {
+            const v = parseFloat(document.getElementById('inf-v').value);
+            const r = parseFloat(document.getElementById('inf-r').value) / 100;
+            const t = parseFloat(document.getElementById('inf-t').value);
+            if(!v || !r || !t) return;
+            const future = v * Math.pow((1 + r), t);
+            showRes('inf', fmt(future));
+        }
+
+        function calcCurr() {
+            const a = parseFloat(document.getElementById('curr-a').value);
+            const r = parseFloat(document.getElementById('curr-r').value);
+            if(!a || !r) return;
+            showRes('curr', fmt(a * r));
+        }
+
+        // Scroll Top
+        const scBtn = document.getElementById('scroll-top');
+        window.onscroll = () => scBtn.style.display = window.scrollY > 400 ? 'flex' : 'none';
+        scBtn.onclick = () => window.scrollTo({top: 0, behavior: 'smooth'});
+    </script>
+</body>
+</html>

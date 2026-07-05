@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free Online Text Tools Hub. Convert case, remove spaces, count words, generate lorem ipsum, and more instantly.">
+    <title>TextMaster Hub | 12+ Professional Text Manipulation Tools</title>
+    
+    <style>
+        /* --- CSS VARIABLES & THEMES --- */
+        :root {
+            --primary-txt: #8b5cf6;
+            --secondary-txt: #a78bfa;
+            --bg-body: #fdfeff;
+            --bg-card: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --border: #e5e7eb;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        [data-theme="dark"] {
+            --bg-body: #0f172a;
+            --bg-card: #1e293b;
+            --text-main: #f9fafb;
+            --text-muted: #94a3b8;
+            --border: #334155;
+        }
+
+        /* --- BASE STYLES --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--bg-body); color: var(--text-main); line-height: 1.6; transition: var(--transition); }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        
+        /* --- HEADER --- */
+        header { background: var(--bg-card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 1000; padding: 15px 0; box-shadow: var(--shadow); }
+        .nav-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 22px; font-weight: 800; color: var(--primary-txt); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+        .theme-toggle { background: var(--primary-txt); color: white; border: none; padding: 8px 16px; border-radius: 30px; cursor: pointer; font-size: 14px; font-weight: 600; }
+
+        /* --- HERO --- */
+        .hero { text-align: center; padding: 60px 0 40px; }
+        .hero h1 { font-size: 2.5rem; margin-bottom: 10px; color: var(--primary-txt); }
+        .hero p { color: var(--text-muted); max-width: 600px; margin: 0 auto 30px; }
+
+        /* --- SEARCH --- */
+        .search-container { max-width: 500px; margin: 0 auto 40px; position: relative; }
+        #tool-search { width: 100%; padding: 14px 20px 14px 45px; border-radius: 50px; border: 2px solid var(--border); background: var(--bg-card); color: var(--text-main); outline: none; box-shadow: var(--shadow); }
+        .search-icon { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); opacity: 0.5; }
+
+        /* --- GRID --- */
+        .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 25px; padding-bottom: 60px; }
+        .card { background: var(--bg-card); border-radius: var(--radius); padding: 25px; border: 1px solid var(--border); box-shadow: var(--shadow); transition: var(--transition); display: flex; flex-direction: column; }
+        .card:hover { transform: translateY(-5px); border-color: var(--primary-txt); }
+        .card-icon { font-size: 28px; margin-bottom: 15px; background: rgba(139, 92, 246, 0.1); width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; border-radius: 10px; }
+        .card h2 { font-size: 1.2rem; margin-bottom: 10px; }
+
+        /* --- FORM ELEMENTS --- */
+        textarea { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-body); color: var(--text-main); font-size: 14px; outline: none; min-height: 120px; resize: vertical; margin-bottom: 15px; }
+        .input-row { display: flex; gap: 10px; margin-bottom: 15px; }
+        input[type="text"], input[type="number"] { flex: 1; padding: 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-body); color: var(--text-main); }
+        
+        /* --- BUTTONS --- */
+        .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .btn { padding: 10px; border-radius: 6px; border: none; font-weight: 700; cursor: pointer; transition: 0.2s; font-size: 12px; text-transform: uppercase; }
+        .btn-primary { background: var(--primary-txt); color: white; }
+        .btn-secondary { background: var(--border); color: var(--text-main); }
+        .btn-copy { background: #10b981; color: white; grid-column: span 2; }
+        .btn:hover { opacity: 0.9; }
+
+        /* --- FOOTER --- */
+        footer { padding: 40px 0; text-align: center; border-top: 1px solid var(--border); margin-top: 40px; color: var(--text-muted); }
+        .copy-toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #10b981; color: white; padding: 10px 20px; border-radius: 50px; display: none; z-index: 2000; box-shadow: var(--shadow); }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .tools-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="copy-toast" id="copy-toast">Copied to Clipboard!</div>
+
+    <header>
+        <div class="container nav-content">
+            <a href="#" class="logo">✍️ TextMaster</a>
+            <button class="theme-toggle" onclick="toggleTheme()">🌙 Mode</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1>All-In-One Text Toolbox</h1>
+            <p>Clean, format, and transform your text instantly with our collection of free browser-based tools.</p>
+            <div class="search-container">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="tool-search" placeholder="Search (e.g. Case, Spaces, Lorem)..." onkeyup="filterTools()">
+            </div>
+        </section>
+
+        <div class="tools-grid" id="tools-container">
+            
+            <!-- 1. CASE CONVERTER -->
+            <div class="card" data-title="case converter uppercase lowercase title sentence">
+                <div class="card-icon">Aa</div>
+                <h2>Case Converter</h2>
+                <textarea id="case-in" placeholder="Paste your text here..."></textarea>
+                <div class="btn-grid">
+                    <button class="btn btn-primary" onclick="convertCase('up')">UPPERCASE</button>
+                    <button class="btn btn-primary" onclick="convertCase('lo')">lowercase</button>
+                    <button class="btn btn-primary" onclick="convertCase('ti')">Title Case</button>
+                    <button class="btn btn-primary" onclick="convertCase('se')">Sentence case</button>
+                    <button class="btn btn-copy" onclick="copyText('case-in')">Copy Text</button>
+                </div>
+            </div>
+
+            <!-- 2. REMOVE EXTRA SPACES -->
+            <div class="card" data-title="remove extra spaces trim white space">
+                <div class="card-icon">␣</div>
+                <h2>Remove Extra Spaces</h2>
+                <textarea id="space-in" placeholder="Text with   too   many    spaces..."></textarea>
+                <div class="btn-grid">
+                    <button class="btn btn-primary" onclick="cleanSpaces('all')">Remove All Extra</button>
+                    <button class="btn btn-primary" onclick="cleanSpaces('line')">Trim Lines</button>
+                    <button class="btn btn-copy" onclick="copyText('space-in')">Copy Clean Text</button>
+                </div>
+            </div>
+
+            <!-- 3. LOREM IPSUM GENERATOR -->
+            <div class="card" data-title="lorem ipsum generator dummy text placeholder">
+                <div class="card-icon">📄</div>
+                <h2>Lorem Ipsum Gen</h2>
+                <div class="input-row">
+                    <input type="number" id="lorem-num" value="3" min="1">
+                    <label style="padding-top: 8px;">Paragraphs</label>
+                </div>
+                <textarea id="lorem-out" readonly></textarea>
+                <div class="btn-grid">
+                    <button class="btn btn-primary" style="grid-column: span 2;" onclick="genLorem()">Generate</button>
+                    <button class="btn btn-copy" onclick="copyText('lorem-out')">Copy Lorem</button>
+                </div>
+            </div>
+
+            <!-- 4. TEXT TO SPEECH -->
+            <div class="card" data-title="text to speech voice reader">
+                <div class="card-icon">🔊</div>
+                <h2>Text to Speech</h2>
+                <textarea id="tts-in" placeholder="Type something to hear it..."></textarea>
+                <div class="btn-grid">
+                    <button class="btn btn-primary" onclick="playTTS()">Play Voice</button>
+                    <button class="btn btn-secondary" onclick="stopTTS()">Stop</button>
+                </div>
+            </div>
+
+            <!-- 5. FIND AND REPLACE -->
+            <div class="card" data-title="find and replace text search">
+                <div class="card-icon">🔍</div>
+                <h2>Find & Replace</h2>
+                <textarea id="fr-text" placeholder="Your content..."></textarea>
+                <div class="input-row">
+                    <input type="text" id="fr-find" placeholder="Find...">
+                    <input type="text" id="fr-replace" placeholder="Replace with...">
+                </div>
+                <div class="btn-grid">
+                    <button class="btn btn-primary" style="grid-column: span 2;" onclick="findReplace()">Replace All</button>
+                    <button class="btn btn-copy" onclick="copyText('fr-text')">Copy Result</button>
+                </div>
+            </div>
+
+            <!-- 6. LIST SORTER -->
+            <div class="card" data-title="list sorter sort lines a-z">
+                <div class="card-icon">↕️</div>
+                <h2>List Sorter</h2>
+                <textarea id="sort-in" placeholder="Orange&#10;Apple&#10;Banana"></textarea>
+                <div class="btn-grid">
+                    <button class="btn btn-primary" onclick="sortText('az')">A-Z</button>
+                    <button class="btn btn-primary" onclick="sortText('za')">Z-A</button>
+                    <button class="btn btn-copy" onclick="copyText('sort-in')">Copy Sorted</button>
+                </div>
+            </div>
+
+            <!-- 7. REVERSE TEXT -->
+            <div class="card" data-title="reverse text flip mirror">
+                <div class="card-icon">🔄</div>
+                <h2>Reverse Text</h2>
+                <textarea id="rev-in" placeholder="Hello World"></textarea>
+                <div class="btn-grid">
+                    <button class="btn btn-primary" onclick="reverseText('char')">Reverse Chars</button>
+                    <button class="btn btn-primary" onclick="reverseText('word')">Reverse Words</button>
+                    <button class="btn btn-copy" onclick="copyText('rev-in')">Copy Flipped</button>
+                </div>
+            </div>
+
+            <!-- 8. REMOVE DUPLICATE LINES -->
+            <div class="card" data-title="remove duplicate lines unique">
+                <div class="card-icon">👯</div>
+                <h2>Remove Duplicates</h2>
+                <textarea id="dup-in" placeholder="Line 1&#10;Line 1&#10;Line 2"></textarea>
+                <div class="btn-grid">
+                    <button class="btn btn-primary" style="grid-column: span 2;" onclick="removeDups()">Keep Unique Only</button>
+                    <button class="btn btn-copy" onclick="copyText('dup-in')">Copy Unique</button>
+                </div>
+            </div>
+
+            <!-- 9. ADD PREFIX/SUFFIX -->
+            <div class="card" data-title="add prefix suffix lines">
+                <div class="card-icon">➕</div>
+                <h2>Prefix & Suffix</h2>
+                <textarea id="ps-text" placeholder="Line 1&#10;Line 2"></textarea>
+                <div class="input-row">
+                    <input type="text" id="ps-pre" placeholder="Prefix">
+                    <input type="text" id="ps-suf" placeholder="Suffix">
+                </div>
+                <div class="btn-grid">
+                    <button class="btn btn-primary" style="grid-column: span 2;" onclick="addPS()">Apply to All Lines</button>
+                    <button class="btn btn-copy" onclick="copyText('ps-text')">Copy Result</button>
+                </div>
+            </div>
+
+            <!-- 10. TEXT TO BINARY -->
+            <div class="card" data-title="text to binary converter decoder">
+                <div class="card-icon">01</div>
+                <h2>Binary Converter</h2>
+                <textarea id="bin-in" placeholder="Text or 01001000..."></textarea>
+                <div class="btn-grid">
+                    <button class="btn btn-primary" onclick="textToBin()">Text to Bin</button>
+                    <button class="btn btn-primary" onclick="binToText()">Bin to Text</button>
+                    <button class="btn btn-copy" onclick="copyText('bin-in')">Copy Result</button>
+                </div>
+            </div>
+
+            <!-- 11. STRIP HTML TAGS -->
+            <div class="card" data-title="strip html tags remove code">
+                <div class="card-icon">✂️</div>
+                <h2>Strip HTML</h2>
+                <textarea id="html-in" placeholder="<p>Hello <b>World</b></p>"></textarea>
+                <div class="btn-grid">
+                    <button class="btn btn-primary" style="grid-column: span 2;" onclick="stripHTML()">Remove All Tags</button>
+                    <button class="btn btn-copy" onclick="copyText('html-in')">Copy Plain Text</button>
+                </div>
+            </div>
+
+            <!-- 12. WORD FREQUENCY -->
+            <div class="card" data-title="word frequency analyzer density">
+                <div class="card-icon">📊</div>
+                <h2>Word Frequency</h2>
+                <textarea id="freq-in" placeholder="Paste text to see word density..."></textarea>
+                <div class="btn-grid">
+                    <button class="btn btn-primary" style="grid-column: span 2;" onclick="analyzeFreq()">Analyze Density</button>
+                    <button class="btn btn-secondary" style="grid-column: span 2;" id="freq-out">Result will show here</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 TextMaster Tools. All processing happens in your browser.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- CORE UTILS ---
+        function toggleTheme() {
+            const body = document.body;
+            body.setAttribute('data-theme', body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+        }
+
+        function filterTools() {
+            const q = document.getElementById('tool-search').value.toLowerCase();
+            document.querySelectorAll('.card').forEach(card => {
+                card.style.display = card.getAttribute('data-title').includes(q) ? 'flex' : 'none';
+            });
+        }
+
+        function copyText(id) {
+            const el = document.getElementById(id);
+            el.select();
+            document.execCommand('copy');
+            const toast = document.getElementById('copy-toast');
+            toast.style.display = 'block';
+            setTimeout(() => toast.style.display = 'none', 2000);
+        }
+
+        // --- TOOLS LOGIC ---
+
+        function convertCase(type) {
+            const el = document.getElementById('case-in');
+            let val = el.value;
+            if (type === 'up') val = val.toUpperCase();
+            if (type === 'lo') val = val.toLowerCase();
+            if (type === 'ti') val = val.toLowerCase().split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+            if (type === 'se') val = val.toLowerCase().replace(/(^\s*\w|[.!?]\s*\w)/g, c => c.toUpperCase());
+            el.value = val;
+        }
+
+        function cleanSpaces(type) {
+            const el = document.getElementById('space-in');
+            if (type === 'all') el.value = el.value.replace(/\s+/g, ' ').trim();
+            if (type === 'line') el.value = el.value.split('\n').map(l => l.trim()).join('\n');
+        }
+
+        function genLorem() {
+            const num = document.getElementById('lorem-num').value;
+            const text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. ";
+            document.getElementById('lorem-out').value = Array(parseInt(num)).fill(text).join('\n\n');
+        }
+
+        function playTTS() {
+            const text = document.getElementById('tts-in').value;
+            const msg = new SpeechSynthesisUtterance(text);
+            window.speechSynthesis.speak(msg);
+        }
+
+        function stopTTS() { window.speechSynthesis.cancel(); }
+
+        function findReplace() {
+            const f = document.getElementById('fr-find').value;
+            const r = document.getElementById('fr-replace').value;
+            const el = document.getElementById('fr-text');
+            el.value = el.value.split(f).join(r);
+        }
+
+        function sortText(dir) {
+            const el = document.getElementById('sort-in');
+            let lines = el.value.split('\n').filter(l => l.trim() !== '');
+            lines.sort();
+            if (dir === 'za') lines.reverse();
+            el.value = lines.join('\n');
+        }
+
+        function reverseText(type) {
+            const el = document.getElementById('rev-in');
+            if (type === 'char') el.value = el.value.split('').reverse().join('');
+            if (type === 'word') el.value = el.value.split(' ').reverse().join(' ');
+        }
+
+        function removeDups() {
+            const el = document.getElementById('dup-in');
+            const lines = el.value.split('\n');
+            el.value = [...new Set(lines)].join('\n');
+        }
+
+        function addPS() {
+            const pre = document.getElementById('ps-pre').value;
+            const suf = document.getElementById('ps-suf').value;
+            const el = document.getElementById('ps-text');
+            el.value = el.value.split('\n').map(l => pre + l + suf).join('\n');
+        }
+
+        function textToBin() {
+            const el = document.getElementById('bin-in');
+            el.value = el.value.split('').map(c => c.charCodeAt(0).toString(2).padStart(8, '0')).join(' ');
+        }
+
+        function binToText() {
+            const el = document.getElementById('bin-in');
+            try {
+                el.value = el.value.split(' ').map(b => String.fromCharCode(parseInt(b, 2))).join('');
+            } catch(e) { alert("Invalid Binary format"); }
+        }
+
+        function stripHTML() {
+            const el = document.getElementById('html-in');
+            el.value = el.value.replace(/<[^>]*>?/gm, '');
+        }
+
+        function analyzeFreq() {
+            const text = document.getElementById('freq-in').value.toLowerCase();
+            const words = text.match(/\b(\w+)\b/g);
+            if (!words) return;
+            const freq = {};
+            words.forEach(w => freq[w] = (freq[w] || 0) + 1);
+            const top = Object.entries(freq).sort((a,b) => b[1]-a[1]).slice(0, 3);
+            document.getElementById('freq-out').innerText = top.map(x => `${x[0]}: ${x[1]}`).join(' | ');
+        }
+    </script>
+</body>
+</html>

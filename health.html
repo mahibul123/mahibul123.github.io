@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free Online Health Checkup Tools Hub. Calculate BMI, BMR, Body Fat, Calorie Needs, Heart Rate, and more with professional medical-themed calculators.">
+    <title>Health Checkup Tools Hub | 10+ Professional Medical Calculators</title>
+    <style>
+        /* --- CSS VARIABLES & THEMES --- */
+        :root {
+            --primary-blue: #2563eb;
+            --primary-green: #10b981;
+            --secondary-blue: #dbeafe;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --success: #10b981;
+            --radius: 12px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="dark"] {
+            --bg-body: #0f172a;
+            --bg-card: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --secondary-blue: #1e3a8a;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+        }
+
+        /* --- BASE STYLES --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+        body { background-color: var(--bg-body); color: var(--text-main); line-height: 1.6; transition: var(--transition); scroll-behavior: smooth; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        h1, h2, h3 { font-weight: 700; color: var(--text-main); }
+        input, select { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-body); color: var(--text-main); margin-top: 5px; font-size: 14px; outline: none; transition: var(--transition); }
+        input:focus { border-color: var(--primary-blue); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
+        label { font-size: 13px; font-weight: 600; color: var(--text-muted); display: block; margin-top: 15px; }
+
+        /* --- STICKY HEADER --- */
+        header { background: var(--bg-card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 1000; box-shadow: var(--shadow); }
+        .header-content { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; }
+        .logo { display: flex; align-items: center; gap: 8px; font-size: 20px; font-weight: 800; color: var(--primary-blue); text-decoration: none; }
+        .theme-toggle { background: var(--secondary-blue); border: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--primary-blue); transition: var(--transition); }
+
+        /* --- HERO SECTION --- */
+        .hero { text-align: center; padding: 60px 0 40px; }
+        .hero h1 { font-size: 2.5rem; margin-bottom: 10px; }
+        .hero p { color: var(--text-muted); font-size: 1.1rem; max-width: 600px; margin: 0 auto 30px; }
+        .search-container { max-width: 500px; margin: 0 auto; position: relative; }
+        .search-icon { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+        #tool-search { padding-left: 45px; border-radius: 50px; font-size: 16px; background: var(--bg-card); box-shadow: var(--shadow); }
+
+        /* --- GRID & CARDS --- */
+        .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 25px; padding: 40px 0; }
+        .card { background: var(--bg-card); border-radius: var(--radius); padding: 25px; border: 1px solid var(--border); box-shadow: var(--shadow); transition: var(--transition); display: flex; flex-direction: column; }
+        .card:hover { transform: translateY(-5px); border-color: var(--primary-blue); }
+        .card-icon { font-size: 32px; margin-bottom: 15px; background: var(--secondary-blue); width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
+        .card h2 { font-size: 1.25rem; margin-bottom: 8px; }
+        .card-desc { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px; flex-grow: 1; }
+
+        /* --- BUTTONS --- */
+        .btn-group { display: flex; gap: 10px; margin-top: 20px; }
+        .btn { border: none; padding: 12px 20px; border-radius: 8px; font-weight: 700; cursor: pointer; transition: var(--transition); flex: 1; font-size: 14px; }
+        .btn-calc { background: var(--primary-blue); color: #fff; }
+        .btn-calc:hover { background: #1d4ed8; }
+        .btn-reset { background: var(--border); color: var(--text-main); }
+        .btn-reset:hover { background: #cbd5e1; }
+
+        /* --- RESULTS SECTION --- */
+        .result-area { margin-top: 20px; padding: 15px; border-radius: 8px; background: var(--bg-body); border-left: 4px solid var(--primary-blue); display: none; animation: slideIn 0.3s ease-out; }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .result-title { font-size: 14px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 5px; }
+        .result-value { font-size: 20px; font-weight: 800; color: var(--primary-blue); }
+        .result-status { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; margin-top: 5px; }
+        .status-normal { background: #dcfce7; color: #166534; }
+        .status-warning { background: #fef9c3; color: #854d0e; }
+        .status-danger { background: #fee2e2; color: #991b1b; }
+
+        /* --- FOOTER & DISCLAIMER --- */
+        footer { padding: 50px 0; border-top: 1px solid var(--border); background: var(--bg-card); text-align: center; }
+        .disclaimer { font-size: 13px; color: var(--text-muted); max-width: 800px; margin: 0 auto; padding: 20px; background: var(--bg-body); border-radius: 8px; border: 1px dashed var(--border); }
+        .scroll-top { position: fixed; bottom: 30px; right: 30px; background: var(--primary-blue); color: #fff; width: 45px; height: 45px; border-radius: 50%; display: none; align-items: center; justify-content: center; cursor: pointer; box-shadow: var(--shadow); z-index: 1000; }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 1.8rem; }
+            .tools-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-content">
+            <a href="#" class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                HealthCheck
+            </a>
+            <button class="theme-toggle" id="theme-btn" aria-label="Toggle Dark Mode">
+                <svg id="sun-icon" style="display:none" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                <svg id="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Health Checkup Tools</h1>
+            <p>Calculate your vitals, fitness levels, and health risks instantly. Our tools are designed based on standard health formulas for educational awareness.</p>
+            <div class="search-container">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="tool-search" placeholder="Search tools (e.g. BMI, Calorie, Blood Pressure)...">
+            </div>
+        </section>
+
+        <div class="tools-grid" id="tools-container">
+            <!-- 1. BMI CALCULATOR -->
+            <div class="card" data-title="bmi calculator body mass index">
+                <div class="card-icon">⚖️</div>
+                <h2>BMI Calculator</h2>
+                <p class="card-desc">Determine if you are underweight, normal weight, or overweight based on height and weight.</p>
+                <div>
+                    <label>Weight (kg)</label>
+                    <input type="number" id="bmi-weight" placeholder="e.g. 70">
+                    <label>Height (cm)</label>
+                    <input type="number" id="bmi-height" placeholder="e.g. 170">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-calc" onclick="calcBMI()">Calculate</button>
+                    <button class="btn btn-reset" onclick="resetForm('bmi')">Reset</button>
+                </div>
+                <div id="bmi-res" class="result-area"></div>
+            </div>
+
+            <!-- 2. BMR CALCULATOR -->
+            <div class="card" data-title="bmr calculator basal metabolic rate calories">
+                <div class="card-icon">🔥</div>
+                <h2>BMR Calculator</h2>
+                <p class="card-desc">Calculate your Basal Metabolic Rate—the calories your body needs at total rest.</p>
+                <div>
+                    <label>Gender</label>
+                    <select id="bmr-gender">
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                    </select>
+                    <label>Age (years)</label>
+                    <input type="number" id="bmr-age" placeholder="e.g. 25">
+                    <label>Weight (kg)</label>
+                    <input type="number" id="bmr-weight" placeholder="e.g. 70">
+                    <label>Height (cm)</label>
+                    <input type="number" id="bmr-height" placeholder="e.g. 175">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-calc" onclick="calcBMR()">Calculate</button>
+                    <button class="btn btn-reset" onclick="resetForm('bmr')">Reset</button>
+                </div>
+                <div id="bmr-res" class="result-area"></div>
+            </div>
+
+            <!-- 3. DAILY WATER INTAKE -->
+            <div class="card" data-title="water intake calculator hydration">
+                <div class="card-icon">💧</div>
+                <h2>Daily Water Intake</h2>
+                <p class="card-desc">Estimate how much water you should drink daily based on your body weight and activity.</p>
+                <div>
+                    <label>Weight (kg)</label>
+                    <input type="number" id="water-weight" placeholder="e.g. 70">
+                    <label>Activity Level</label>
+                    <select id="water-activity">
+                        <option value="0">Sedentary (No Exercise)</option>
+                        <option value="0.5">Moderate (Exercise 3x/week)</option>
+                        <option value="1">Active (Exercise 5x/week)</option>
+                    </select>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-calc" onclick="calcWater()">Calculate</button>
+                    <button class="btn btn-reset" onclick="resetForm('water')">Reset</button>
+                </div>
+                <div id="water-res" class="result-area"></div>
+            </div>
+
+            <!-- 4. BODY FAT PERCENTAGE -->
+            <div class="card" data-title="body fat percentage calculator navy method">
+                <div class="card-icon">📏</div>
+                <h2>Body Fat %</h2>
+                <p class="card-desc">Estimate your body fat percentage using the US Navy Method (circumference-based).</p>
+                <div>
+                    <label>Gender</label>
+                    <select id="fat-gender" onchange="toggleFatHip()">
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                    </select>
+                    <label>Height (cm)</label>
+                    <input type="number" id="fat-height">
+                    <label>Neck (cm)</label>
+                    <input type="number" id="fat-neck">
+                    <label>Waist (cm)</label>
+                    <input type="number" id="fat-waist">
+                    <div id="fat-hip-container" style="display:none">
+                        <label>Hip (cm)</label>
+                        <input type="number" id="fat-hip">
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-calc" onclick="calcFat()">Calculate</button>
+                    <button class="btn btn-reset" onclick="resetForm('fat')">Reset</button>
+                </div>
+                <div id="fat-res" class="result-area"></div>
+            </div>
+
+            <!-- 5. IDEAL WEIGHT -->
+            <div class="card" data-title="ideal weight calculator healthy range">
+                <div class="card-icon">🎯</div>
+                <h2>Ideal Weight</h2>
+                <p class="card-desc">Find your ideal weight range based on the Devine formula and height.</p>
+                <div>
+                    <label>Gender</label>
+                    <select id="idw-gender">
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                    </select>
+                    <label>Height (cm)</label>
+                    <input type="number" id="idw-height" placeholder="e.g. 175">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-calc" onclick="calcIDW()">Calculate</button>
+                    <button class="btn btn-reset" onclick="resetForm('idw')">Reset</button>
+                </div>
+                <div id="idw-res" class="result-area"></div>
+            </div>
+
+            <!-- 6. CALORIE NEEDS -->
+            <div class="card" data-title="calorie needs calculator tdee">
+                <div class="card-icon">🍏</div>
+                <h2>Calorie Needs (TDEE)</h2>
+                <p class="card-desc">Determine the total number of calories you burn each day based on your lifestyle.</p>
+                <div>
+                    <label>Gender</label>
+                    <select id="cal-gender"><option value="male">Male</option><option value="female">Female</option></select>
+                    <label>Age, Weight(kg), Height(cm)</label>
+                    <div style="display:flex; gap:5px">
+                        <input type="number" id="cal-age" placeholder="Age">
+                        <input type="number" id="cal-weight" placeholder="W (kg)">
+                        <input type="number" id="cal-height" placeholder="H (cm)">
+                    </div>
+                    <label>Activity Level</label>
+                    <select id="cal-activity">
+                        <option value="1.2">Sedentary (Office job)</option>
+                        <option value="1.375">Light (1-3 days/week)</option>
+                        <option value="1.55">Moderate (3-5 days/week)</option>
+                        <option value="1.725">Active (6-7 days/week)</option>
+                        <option value="1.9">Pro Athlete</option>
+                    </select>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-calc" onclick="calcCal()">Calculate</button>
+                    <button class="btn btn-reset" onclick="resetForm('cal')">Reset</button>
+                </div>
+                <div id="cal-res" class="result-area"></div>
+            </div>
+
+            <!-- 7. HEART RATE -->
+            <div class="card" data-title="heart rate calculator target zones">
+                <div class="card-icon">❤️</div>
+                <h2>Heart Rate Zones</h2>
+                <p class="card-desc">Find your Maximum Heart Rate and target zones for optimal fat burning and cardio.</p>
+                <div>
+                    <label>Age (years)</label>
+                    <input type="number" id="hr-age" placeholder="e.g. 25">
+                    <label>Resting HR (Optional)</label>
+                    <input type="number" id="hr-rest" placeholder="e.g. 70">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-calc" onclick="calcHR()">Calculate</button>
+                    <button class="btn btn-reset" onclick="resetForm('hr')">Reset</button>
+                </div>
+                <div id="hr-res" class="result-area"></div>
+            </div>
+
+            <!-- 8. PREGNANCY DUE DATE -->
+            <div class="card" data-title="pregnancy due date calculator lmp">
+                <div class="card-icon">👶</div>
+                <h2>Pregnancy Due Date</h2>
+                <p class="card-desc">Calculate your estimated due date based on the first day of your last period.</p>
+                <div>
+                    <label>Last Menstrual Period (LMP)</label>
+                    <input type="date" id="preg-date">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-calc" onclick="calcPreg()">Calculate</button>
+                    <button class="btn btn-reset" onclick="resetForm('preg')">Reset</button>
+                </div>
+                <div id="preg-res" class="result-area"></div>
+            </div>
+
+            <!-- 9. BLOOD PRESSURE -->
+            <div class="card" data-title="blood pressure category checker systolic diastolic">
+                <div class="card-icon">🩺</div>
+                <h2>Blood Pressure Checker</h2>
+                <p class="card-desc">Identify which category your BP reading falls into based on AHA standards.</p>
+                <div>
+                    <label>Systolic (Top Number)</label>
+                    <input type="number" id="bp-sys" placeholder="e.g. 120">
+                    <label>Diastolic (Bottom Number)</label>
+                    <input type="number" id="bp-dia" placeholder="e.g. 80">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-calc" onclick="calcBP()">Check Category</button>
+                    <button class="btn btn-reset" onclick="resetForm('bp')">Reset</button>
+                </div>
+                <div id="bp-res" class="result-area"></div>
+            </div>
+
+            <!-- 10. DIABETES RISK -->
+            <div class="card" data-title="diabetes risk checker educational">
+                <div class="card-icon">🩹</div>
+                <h2>Diabetes Risk Score</h2>
+                <p class="card-desc">A simple screening tool based on common lifestyle risk factors for Type 2 Diabetes.</p>
+                <div>
+                    <label>Age Range</label>
+                    <select id="db-age">
+                        <option value="0">Under 40</option>
+                        <option value="1">40-49</option>
+                        <option value="2">50-59</option>
+                        <option value="3">60 or older</option>
+                    </select>
+                    <label>Family History (Diabetes?)</label>
+                    <select id="db-fam"><option value="0">No</option><option value="1">Yes</option></select>
+                    <label>Physically Active?</label>
+                    <select id="db-act"><option value="0">Yes</option><option value="1">No</option></select>
+                    <label>BMI Category</label>
+                    <select id="db-bmi"><option value="0">Normal</option><option value="1">Overweight</option><option value="2">Obese</option></select>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-calc" onclick="calcRisk()">Assess Risk</button>
+                    <button class="btn btn-reset" onclick="resetForm('db')">Reset</button>
+                </div>
+                <div id="db-res" class="result-area"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="disclaimer">
+                <strong>Medical Disclaimer:</strong> These health tools provide estimates for educational purposes only and are not a substitute for professional medical advice, diagnosis, or treatment. Consult a qualified healthcare professional for medical concerns. Never disregard professional medical advice because of something you have read on this website.
+            </div>
+            <p style="margin-top:20px; color:var(--text-muted)">&copy; 2023 HealthCheck Hub. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <div class="scroll-top" id="scroll-top" onclick="scrollToTop()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
+    </div>
+
+    <script>
+        /* --- CORE UI FUNCTIONS --- */
+        
+        // Theme Toggle
+        const themeBtn = document.getElementById('theme-btn');
+        const sunIcon = document.getElementById('sun-icon');
+        const moonIcon = document.getElementById('moon-icon');
+        
+        themeBtn.addEventListener('click', () => {
+            const currentTheme = document.body.getAttribute('data-theme');
+            if (currentTheme === 'dark') {
+                document.body.removeAttribute('data-theme');
+                sunIcon.style.display = 'none';
+                moonIcon.style.display = 'block';
+            } else {
+                document.body.setAttribute('data-theme', 'dark');
+                sunIcon.style.display = 'block';
+                moonIcon.style.display = 'none';
+            }
+        });
+
+        // Search Filter
+        const searchInput = document.getElementById('tool-search');
+        searchInput.addEventListener('keyup', () => {
+            const filter = searchInput.value.toLowerCase();
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                const title = card.getAttribute('data-title');
+                card.style.display = title.includes(filter) ? 'flex' : 'none';
+            });
+        });
+
+        // Scroll Top
+        window.onscroll = function() {
+            const btn = document.getElementById('scroll-top');
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                btn.style.display = 'flex';
+            } else {
+                btn.style.display = 'none';
+            }
+        };
+        function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+        // General Reset
+        function resetForm(id) {
+            const card = document.querySelector(`.card[data-title*="${id}"]`);
+            const inputs = card.querySelectorAll('input, select');
+            const result = document.getElementById(`${id}-res`);
+            inputs.forEach(i => i.value = i.tagName === 'SELECT' ? i.options[0].value : '');
+            result.style.display = 'none';
+            if (id === 'fat') document.getElementById('fat-hip-container').style.display = 'none';
+        }
+
+        function displayResult(id, title, value, statusText, statusClass) {
+            const resArea = document.getElementById(`${id}-res`);
+            resArea.innerHTML = `
+                <div class="result-title">${title}</div>
+                <div class="result-value">${value}</div>
+                ${statusText ? `<div class="result-status ${statusClass}">${statusText}</div>` : ''}
+            `;
+            resArea.style.display = 'block';
+        }
+
+        /* --- TOOL CALCULATORS --- */
+
+        // 1. BMI
+        function calcBMI() {
+            const w = parseFloat(document.getElementById('bmi-weight').value);
+            const h = parseFloat(document.getElementById('bmi-height').value) / 100;
+            if (!w || !h) return alert("Please enter valid numbers");
+            const bmi = (w / (h * h)).toFixed(1);
+            let status = "Normal", cls = "status-normal";
+            if (bmi < 18.5) { status = "Underweight"; cls = "status-warning"; }
+            else if (bmi >= 25 && bmi < 30) { status = "Overweight"; cls = "status-warning"; }
+            else if (bmi >= 30) { status = "Obese"; cls = "status-danger"; }
+            displayResult('bmi', 'Your BMI', bmi, status, cls);
+        }
+
+        // 2. BMR
+        function calcBMR() {
+            const g = document.getElementById('bmr-gender').value;
+            const a = parseInt(document.getElementById('bmr-age').value);
+            const w = parseFloat(document.getElementById('bmr-weight').value);
+            const h = parseFloat(document.getElementById('bmr-height').value);
+            if (!a || !w || !h) return alert("Enter all fields");
+            let bmr;
+            if (g === 'male') bmr = 88.362 + (13.397 * w) + (4.799 * h) - (5.677 * a);
+            else bmr = 447.593 + (9.247 * w) + (3.098 * h) - (4.330 * a);
+            displayResult('bmr', 'Your BMR', `${Math.round(bmr)} kcal/day`, 'Baseline Calories', 'status-normal');
+        }
+
+        // 3. Water
+        function calcWater() {
+            const w = parseFloat(document.getElementById('water-weight').value);
+            const act = parseFloat(document.getElementById('water-activity').value);
+            if (!w) return;
+            const liters = (w * 0.033) + act;
+            displayResult('water', 'Daily Requirement', `${liters.toFixed(2)} Liters`, `${Math.round(liters * 4)} Glasses (250ml)`, 'status-normal');
+        }
+
+        // 4. Body Fat
+        function toggleFatHip() {
+            const g = document.getElementById('fat-gender').value;
+            document.getElementById('fat-hip-container').style.display = g === 'female' ? 'block' : 'none';
+        }
+        function calcFat() {
+            const g = document.getElementById('fat-gender').value;
+            const h = parseFloat(document.getElementById('fat-height').value);
+            const n = parseFloat(document.getElementById('fat-neck').value);
+            const w = parseFloat(document.getElementById('fat-waist').value);
+            let fat;
+            if (g === 'male') {
+                fat = 495 / (1.0324 - 0.19077 * Math.log10(w - n) + 0.15456 * Math.log10(h)) - 450;
+            } else {
+                const hip = parseFloat(document.getElementById('fat-hip').value);
+                if (!hip) return alert("Enter Hip measurement");
+                fat = 495 / (1.29579 - 0.35004 * Math.log10(w + hip - n) + 0.22100 * Math.log10(h)) - 450;
+            }
+            displayResult('fat', 'Body Fat', `${fat.toFixed(1)}%`, 'Estimated via Navy Method', 'status-normal');
+        }
+
+        // 5. Ideal Weight
+        function calcIDW() {
+            const g = document.getElementById('idw-gender').value;
+            const h = parseFloat(document.getElementById('idw-height').value);
+            if (!h) return;
+            const hInches = h / 2.54;
+            const baseline = 60; // 5 feet
+            let idw;
+            if (hInches < baseline) idw = g === 'male' ? 50 : 45.5;
+            else {
+                const diff = hInches - baseline;
+                idw = g === 'male' ? 50 + (2.3 * diff) : 45.5 + (2.3 * diff);
+            }
+            displayResult('idw', 'Ideal Weight', `${idw.toFixed(1)} kg`, 'Based on Devine Formula', 'status-normal');
+        }
+
+        // 6. TDEE (Calorie Needs)
+        function calcCal() {
+            const g = document.getElementById('cal-gender').value;
+            const a = parseInt(document.getElementById('cal-age').value);
+            const w = parseFloat(document.getElementById('cal-weight').value);
+            const h = parseFloat(document.getElementById('cal-height').value);
+            const act = parseFloat(document.getElementById('cal-activity').value);
+            if (!a || !w || !h) return;
+            let bmr = g === 'male' ? (10 * w) + (6.25 * h) - (5 * a) + 5 : (10 * w) + (6.25 * h) - (5 * a) - 161;
+            const tdee = Math.round(bmr * act);
+            displayResult('cal', 'Daily Calories (TDEE)', `${tdee} kcal`, `Loss: ${Math.round(tdee * 0.8)} | Gain: ${Math.round(tdee * 1.2)}`, 'status-normal');
+        }
+
+        // 7. Heart Rate
+        function calcHR() {
+            const age = parseInt(document.getElementById('hr-age').value);
+            const rest = parseInt(document.getElementById('hr-rest').value) || 70;
+            if (!age) return;
+            const max = 220 - age;
+            const fatburn = Math.round(max * 0.6) + ' - ' + Math.round(max * 0.7);
+            displayResult('hr', 'Max HR: ' + max + ' BPM', 'Fat Burn Zone', fatburn + ' BPM', 'status-normal');
+        }
+
+        // 8. Pregnancy
+        function calcPreg() {
+            const lmpInput = document.getElementById('preg-date').value;
+            if (!lmpInput) return;
+            const lmp = new Date(lmpInput);
+            const edd = new Date(lmp);
+            edd.setDate(edd.getDate() + 280);
+            
+            const today = new Date();
+            const diff = today - lmp;
+            const weeks = Math.floor(diff / (1000 * 60 * 60 * 24 * 7));
+            const trimester = weeks < 13 ? "1st Trimester" : weeks < 27 ? "2nd Trimester" : "3rd Trimester";
+            
+            displayResult('preg', 'Due Date', edd.toDateString(), `Week ${weeks} (${trimester})`, 'status-normal');
+        }
+
+        // 9. Blood Pressure
+        function calcBP() {
+            const sys = parseInt(document.getElementById('bp-sys').value);
+            const dia = parseInt(document.getElementById('bp-dia').value);
+            if (!sys || !dia) return;
+            let status, cls;
+            if (sys < 120 && dia < 80) { status = "Normal"; cls = "status-normal"; }
+            else if (sys < 130 && dia < 80) { status = "Elevated"; cls = "status-warning"; }
+            else if (sys < 140 || dia < 90) { status = "Hypertension Stage 1"; cls = "status-warning"; }
+            else if (sys >= 180 || dia >= 120) { status = "Hypertensive Crisis - SEEK MEDICAL CARE"; cls = "status-danger"; }
+            else { status = "Hypertension Stage 2"; cls = "status-danger"; }
+            displayResult('bp', 'BP Category', status, `Reading: ${sys}/${dia} mmHg`, cls);
+        }
+
+        // 10. Diabetes Risk
+        function calcRisk() {
+            let score = 0;
+            score += parseInt(document.getElementById('db-age').value);
+            score += parseInt(document.getElementById('db-fam').value) * 1;
+            score += parseInt(document.getElementById('db-act').value) * 1;
+            score += parseInt(document.getElementById('db-bmi').value);
+            
+            let res, cls;
+            if (score <= 2) { res = "Low Risk"; cls = "status-normal"; }
+            else if (score <= 4) { res = "Moderate Risk"; cls = "status-warning"; }
+            else { res = "High Risk - Consult a Doctor"; cls = "status-danger"; }
+            displayResult('db', 'Risk Score: ' + score, res, 'Based on lifestyle factors', cls);
+        }
+    </script>
+</body>
+</html>

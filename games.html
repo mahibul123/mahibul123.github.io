@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Gaming Suite | Part 2</title>
+    
+    <style>
+        :root {
+            --primary: #8b5cf6;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --border: #e2e8f0;
+            --shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+        }
+
+        [data-theme="dark"] {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --text: #f1f5f9;
+            --border: #334155;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background: var(--bg); color: var(--text); padding: 20px; transition: 0.3s; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+        .game-card { background: var(--card); border-radius: 20px; padding: 20px; box-shadow: var(--shadow); border: 1px solid var(--border); }
+        .header { text-align: center; margin-bottom: 20px; }
+        .header h2 { color: var(--primary); font-size: 22px; }
+
+        /* --- SNAKE GAME --- */
+        #snake-canvas { background: #000; display: block; margin: 0 auto; border-radius: 10px; width: 100%; max-width: 280px; height: 280px; }
+        .controls-snake { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 150px; margin: 15px auto; }
+        .btn-s { background: var(--primary); color: white; border: none; padding: 10px; border-radius: 8px; cursor: pointer; }
+
+        /* --- MEMORY MATCH --- */
+        .memory-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 15px; }
+        .m-card { height: 60px; background: var(--primary); border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 24px; color: transparent; transition: 0.3s; }
+        .m-card.flipped { background: white; color: initial; transform: rotateY(180deg); border: 2px solid var(--primary); }
+
+        /* --- TIC TAC TOE --- */
+        .ttt-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; width: 210px; margin: 0 auto; }
+        .ttt-cell { width: 65px; height: 65px; background: var(--bg); border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 800; cursor: pointer; }
+        .ttt-cell.x { color: #ef4444; }
+        .ttt-cell.o { color: #3b82f6; }
+
+        /* --- WHACK A MOLE --- */
+        .mole-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; background: #5c4033; padding: 10px; border-radius: 10px; }
+        .hole { height: 70px; background: #222; border-radius: 50%; position: relative; overflow: hidden; }
+        .mole { width: 100%; height: 100%; background: #a52a2a; border-radius: 50%; position: absolute; top: 100%; transition: 0.2s; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 30px; }
+        .mole.up { top: 0; }
+
+        .btn-main { width: 100%; background: var(--primary); color: white; border: none; padding: 12px; border-radius: 10px; font-weight: bold; margin-top: 15px; cursor: pointer; }
+        .status { text-align: center; font-weight: bold; margin: 10px 0; }
+    </style>
+</head>
+<body>
+
+    <div class="grid">
+
+        <!-- 1. SNAKE GAME -->
+        <section class="game-card">
+            <div class="header">
+                <h2>🐍 Retro Snake</h2>
+                <p>Eat to grow, don't hit the walls!</p>
+            </div>
+            <canvas id="snake-canvas" width="400" height="400"></canvas>
+            <div class="status" id="snake-score">Score: 0</div>
+            <div class="controls-snake">
+                <div style="grid-column: 2"><button class="btn-s" onclick="changeDir('UP')">▲</button></div>
+                <button class="btn-s" onclick="changeDir('LEFT')">◀</button>
+                <button class="btn-s" onclick="changeDir('DOWN')">▼</button>
+                <button class="btn-s" onclick="changeDir('RIGHT')">▶</button>
+            </div>
+            <button class="btn-main" onclick="startSnake()">Start New Game</button>
+        </section>
+
+        <!-- 2. MEMORY MATCH -->
+        <section class="game-card">
+            <div class="header">
+                <h2>🧠 Memory Match</h2>
+                <p>Find all pairs to win!</p>
+            </div>
+            <div class="status" id="mem-status">Moves: 0</div>
+            <div class="memory-grid" id="mem-grid"></div>
+            <button class="btn-main" onclick="initMemory()">Shuffle & Reset</button>
+        </section>
+
+        <!-- 3. TIC-TAC-TOE -->
+        <section class="game-card">
+            <div class="header">
+                <h2>⭕ Tic-Tac-Toe</h2>
+                <p>Player (X) vs CPU (O)</p>
+            </div>
+            <div class="status" id="ttt-status">Your Turn</div>
+            <div class="ttt-grid" id="ttt-grid"></div>
+            <button class="btn-main" onclick="initTTT()">Reset Match</button>
+        </section>
+
+        <!-- 4. WHACK-A-MOLE -->
+        <section class="game-card">
+            <div class="header">
+                <h2>🔨 Whack-A-Mole</h2>
+                <p>Don't let them hide!</p>
+            </div>
+            <div class="status" id="mole-score">Score: 0 | Time: 20s</div>
+            <div class="mole-grid" id="mole-grid"></div>
+            <button class="btn-main" id="mole-btn" onclick="startMole()">Start Whacking</button>
+        </section>
+
+    </div>
+
+    <script>
+        /* --- SNAKE GAME LOGIC --- */
+        const canvas = document.getElementById("snake-canvas");
+        const ctx = canvas.getContext("2d");
+        let box = 20, snake, food, d, gameInterval, score;
+
+        function startSnake() {
+            clearInterval(gameInterval);
+            snake = [{x: 9 * box, y: 10 * box}];
+            food = { x: Math.floor(Math.random() * 19 + 1) * box, y: Math.floor(Math.random() * 19 + 1) * box };
+            score = 0; d = "RIGHT";
+            document.getElementById("snake-score").innerText = "Score: 0";
+            gameInterval = setInterval(drawSnake, 150);
+        }
+
+        function changeDir(dir) { if(dir == "LEFT" && d != "RIGHT") d = "LEFT"; else if(dir == "UP" && d != "DOWN") d = "UP"; else if(dir == "RIGHT" && d != "LEFT") d = "RIGHT"; else if(dir == "DOWN" && d != "UP") d = "DOWN"; }
+
+        function drawSnake() {
+            ctx.fillStyle = "black"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+            for(let i = 0; i < snake.length; i++) { ctx.fillStyle = (i == 0) ? "#8b5cf6" : "#c084fc"; ctx.fillRect(snake[i].x, snake[i].y, box, box); }
+            ctx.fillStyle = "#ef4444"; ctx.fillRect(food.x, food.y, box, box);
+            let snakeX = snake[0].x, snakeY = snake[0].y;
+            if( d == "LEFT") snakeX -= box; if( d == "UP") snakeY -= box; if( d == "RIGHT") snakeX += box; if( d == "DOWN") snakeY += box;
+            if(snakeX == food.x && snakeY == food.y) { score++; document.getElementById("snake-score").innerText = "Score: " + score; food = { x: Math.floor(Math.random() * 19 + 1) * box, y: Math.floor(Math.random() * 19 + 1) * box }; } else { snake.pop(); }
+            let newHead = {x: snakeX, y: snakeY};
+            if(snakeX < 0 || snakeX >= canvas.width || snakeY < 0 || snakeY >= canvas.height || collision(newHead, snake)) { clearInterval(gameInterval); alert("Game Over! Score: " + score); }
+            snake.unshift(newHead);
+        }
+        function collision(head, array) { for(let i = 0; i < array.length; i++) { if(head.x == array[i].x && head.y == array[i].y) return true; } return false; }
+
+        /* --- MEMORY MATCH LOGIC --- */
+        let icons = ['🍎','🍎','🍌','🍌','🍇','🍇','🍓','🍓','🍒','🍒','🍍','🍍','🥝','🥝','🍉','🍉'], flipped = [], matched = 0, moves = 0;
+        function initMemory() {
+            const grid = document.getElementById("mem-grid"); grid.innerHTML = ''; icons.sort(() => Math.random() - 0.5);
+            matched = 0; moves = 0; flipped = []; document.getElementById("mem-status").innerText = "Moves: 0";
+            icons.forEach((icon, i) => {
+                const card = document.createElement('div'); card.className = 'm-card'; card.dataset.icon = icon; card.onclick = () => flipMem(card);
+                card.innerText = icon; grid.appendChild(card);
+            });
+        }
+        function flipMem(card) {
+            if(flipped.length < 2 && !card.classList.contains('flipped')) {
+                card.classList.add('flipped'); flipped.push(card);
+                if(flipped.length === 2) {
+                    moves++; document.getElementById("mem-status").innerText = "Moves: " + moves;
+                    if(flipped[0].dataset.icon === flipped[1].dataset.icon) { matched += 2; flipped = []; if(matched === 16) alert("You won in " + moves + " moves!"); }
+                    else { setTimeout(() => { flipped.forEach(c => c.classList.remove('flipped')); flipped = []; }, 800); }
+                }
+            }
+        }
+
+        /* --- TIC TAC TOE LOGIC --- */
+        let tBoard = ["","","","","","","","",""], tActive = true;
+        function initTTT() {
+            tBoard = ["","","","","","","","",""]; tActive = true;
+            const grid = document.getElementById("ttt-grid"); grid.innerHTML = '';
+            document.getElementById("ttt-status").innerText = "Your Turn (X)";
+            for(let i=0; i<9; i++) {
+                const cell = document.createElement('div'); cell.className = 'ttt-cell'; cell.onclick = () => clickTTT(cell, i);
+                grid.appendChild(cell);
+            }
+        }
+        function clickTTT(cell, i) {
+            if(tBoard[i] === "" && tActive) {
+                tBoard[i] = "X"; cell.innerText = "X"; cell.classList.add('x');
+                if(checkWinTTT("X")) { document.getElementById("ttt-status").innerText = "You Win!"; tActive = false; return; }
+                tActive = false; setTimeout(cpuTTT, 500);
+            }
+        }
+        function cpuTTT() {
+            let empty = tBoard.map((v,i) => v === "" ? i : null).filter(v => v !== null);
+            if(empty.length > 0) {
+                let idx = empty[Math.floor(Math.random() * empty.length)];
+                tBoard[idx] = "O"; const cell = document.getElementById("ttt-grid").children[idx];
+                cell.innerText = "O"; cell.classList.add('o');
+                if(checkWinTTT("O")) { document.getElementById("ttt-status").innerText = "CPU Wins!"; return; }
+                tActive = true;
+            } else { document.getElementById("ttt-status").innerText = "Draw!"; }
+        }
+        function checkWinTTT(p) {
+            const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+            return wins.some(s => s.every(i => tBoard[i] === p));
+        }
+
+        /* --- WHACK A MOLE LOGIC --- */
+        let mScore = 0, mTime = 20, mTimer, moleTimer;
+        function initMole() {
+            const grid = document.getElementById("mole-grid"); grid.innerHTML = '';
+            for(let i=0; i<9; i++) {
+                const hole = document.createElement('div'); hole.className = 'hole';
+                const mole = document.createElement('div'); mole.className = 'mole'; mole.innerText = '🐹';
+                mole.onclick = () => { if(mole.classList.contains('up')) { mScore++; mole.classList.remove('up'); document.getElementById("mole-score").innerText = `Score: ${mScore} | Time: ${mTime}s`; } };
+                hole.appendChild(mole); grid.appendChild(hole);
+            }
+        }
+        function startMole() {
+            mScore = 0; mTime = 20; document.getElementById("mole-btn").disabled = true;
+            mTimer = setInterval(() => {
+                mTime--; document.getElementById("mole-score").innerText = `Score: ${mScore} | Time: ${mTime}s`;
+                if(mTime <= 0) { clearInterval(mTimer); clearInterval(moleTimer); alert("Time Up! Score: " + mScore); document.getElementById("mole-btn").disabled = false; }
+            }, 1000);
+            moleTimer = setInterval(() => {
+                const moles = document.querySelectorAll('.mole');
+                const m = moles[Math.floor(Math.random()*9)]; m.classList.add('up');
+                setTimeout(() => m.classList.remove('up'), 800);
+            }, 900);
+        }
+
+        // Initialize games on load
+        window.onload = () => { initMemory(); initTTT(); initMole(); };
+    </script>
+</body>
+</html>
